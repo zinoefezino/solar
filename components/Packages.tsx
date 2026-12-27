@@ -66,7 +66,7 @@ export default function Packages() {
             Solar packages by kVA and price.
           </h2>
           <p className="mt-4 text-green/70 text-lg">
-            Sample prices in naira, including panels, inverter, battery and
+            Prices in naira, including panels, inverter, battery and
             installation. Your final quote depends on your load, roof and
             cable distance after a site survey.
           </p>

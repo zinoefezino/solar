@@ -20,8 +20,8 @@ export default function FinalCta() {
   return (
     <section className="relative isolate overflow-hidden bg-green">
       <Image
-        src="/solar.jpg"
-        alt="Solar panels installed on a house roof"
+        src="/install.jpg"
+        alt="Installer fitting solar panels on a house roof"
         fill
         sizes="100vw"
         className="object-cover object-[68%_center] image-settle"
@@ -43,7 +43,7 @@ export default function FinalCta() {
           </h2>
           <p className="mt-5 text-lg text-white/80 leading-relaxed max-w-xl">
             Tell us what you want to power and we will size a system for
-            your home or business, with sample packages from ₦1,850,000
+            your home or business, with packages from ₦1,850,000
             including installation.
           </p>
 

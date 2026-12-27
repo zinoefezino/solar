@@ -20,13 +20,13 @@ import {
 import { whatsappUrl } from "@/lib/site";
 
 /**
- * Signature sections for this solar sample:
+ * Signature sections for this solar site:
  *  1. "What do you want to power?" — tick appliances, get an estimated
  *     load and a recommended package, then send it all on WhatsApp.
  *  2. Generator vs solar — monthly fuel spend vs package price, with a
  *     rough, honestly-labelled payback estimate.
  *
- * All wattages, prices and assumptions are sample figures for the
+ * All wattages, prices and assumptions are working figures for the
  * concept site; final sizing happens after a site survey.
  */
 
@@ -135,7 +135,7 @@ export default function LoadCalculator() {
   );
 
   const quoteMessage = [
-    "Hi, I saw the solar sample website. I used the load calculator and I want a quote.",
+    "Hi, I saw your website. I used the load calculator and I want a quote.",
     "",
     "What I want to power:",
     ...(selectedLines.length ? selectedLines : ["- Not sure yet"]),
@@ -150,7 +150,7 @@ export default function LoadCalculator() {
     .join("\n");
 
   const savingsMessage = [
-    "Hi, I saw the solar sample website. I want to compare solar with my generator.",
+    "Hi, I saw your website. I want to compare solar with my generator.",
     `I spend about ${naira(monthlyFuel)} a month on fuel (${naira(yearlyFuel)} a year).`,
     `I am looking at the ${savingsPackage.name} package (from ${naira(savingsPackage.price)}).`,
     "Please send me a quote.",
@@ -283,7 +283,7 @@ export default function LoadCalculator() {
                 </p>
                 {overLargest && (
                   <p className="mt-3 text-sm text-amber">
-                    Your load is bigger than our largest sample package, so
+                    Your load is bigger than our largest package, so
                     you may need a custom system. Send it anyway and we will
                     size it properly.
                   </p>
@@ -300,7 +300,7 @@ export default function LoadCalculator() {
                 <HugeiconsIcon icon={ArrowRight02Icon} size={18} className="shrink-0" />
               </a>
               <p className="mt-4 text-xs text-white/55 leading-relaxed">
-                Sample estimate. Wattages are typical running loads; fridges,
+                Estimate only. Wattages are typical running loads; fridges,
                 pumps and ACs draw extra for a second when they start, so we
                 leave headroom in every recommendation.
               </p>
@@ -444,7 +444,7 @@ export default function LoadCalculator() {
                 <HugeiconsIcon icon={ArrowRight02Icon} size={18} className="shrink-0" />
               </a>
               <p className="mt-4 text-xs text-white/55 leading-relaxed">
-                Sample estimate, not a promise. It assumes solar replaces
+                An estimate, not a promise. It assumes solar replaces
                 about 80% of that fuel spend and ignores generator repairs,
                 oil, noise and fuel price rises, which usually make solar
                 look better, not worse. Your real figure depends on your

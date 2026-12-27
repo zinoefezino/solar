@@ -22,7 +22,7 @@ export default function Contact({ hideIntro = false }: ContactProps) {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
     const lines = [
-      "Hi, I saw the solar sample website and I want a quote.",
+      "Hi, I saw your website and I want a quote.",
       `Name: ${data.get("name") || ""}`,
       `Phone: ${data.get("phone") || ""}`,
       `Location: ${data.get("location") || ""}`,

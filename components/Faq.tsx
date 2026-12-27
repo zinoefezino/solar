@@ -40,12 +40,12 @@ const faqs = [
   {
     question: "Can I pay in instalments?",
     answer:
-      "Yes, instalment plans are available on sample packages after a deposit and site survey. Message us on WhatsApp with the package you want and we will explain the current deposit, monthly amount and total before you commit.",
+      "Yes, instalment plans are available on our packages after a deposit and site survey. Message us on WhatsApp with the package you want and we will explain the current deposit, monthly amount and total before you commit.",
   },
   {
     question: "How long do the batteries last?",
     answer:
-      "The lithium batteries in these sample packages are built for years of daily charging and discharging. Battery life depends on how deeply you discharge it every night.",
+      "The lithium batteries in these packages are built for years of daily charging and discharging. Battery life depends on how deeply you discharge it every night.",
   },
   {
     question: "Can I monitor my system from my phone?",

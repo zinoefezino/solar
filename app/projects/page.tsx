@@ -93,11 +93,11 @@ export default function ProjectsPage() {
       <section className="bg-green">
         <div className="mx-auto max-w-7xl px-6 lg:px-10 py-14 lg:py-20">
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-semibold text-white tracking-tight max-w-3xl">
-            Sample solar installations across Nigeria.
+            Solar installations across Nigeria.
           </h1>
           <p className="mt-4 text-white/70 text-lg max-w-2xl">
-            Sample homes, clinics, shops and offices, shown to illustrate
-            the kinds of systems we design and commission.
+            Homes, clinics, shops and offices powered by the systems we
+            design and commission.
           </p>
         </div>
       </section>

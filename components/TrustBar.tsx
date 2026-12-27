@@ -1,5 +1,3 @@
-import { SAMPLE_STATS_NOTE } from "@/lib/site";
-
 const checklist = [
   "120+ installations across Delta State",
   "Free site survey in Warri",
@@ -39,7 +37,6 @@ export default function TrustBar() {
             </li>
           ))}
         </ul>
-        <p className="mt-8 text-xs text-green/45">{SAMPLE_STATS_NOTE}</p>
       </div>
     </section>
   );

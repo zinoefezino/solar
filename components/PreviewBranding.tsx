@@ -15,8 +15,9 @@
  *
  * How it works:
  *   - Branding arrives as URL params on load
- *     (?name=PowerHouse+Gym&city=Warri&color=%23c6873a) and then as
- *     postMessage { type: "zee-preview", name, city, color } from
+ *     (?name=PowerHouse+Gym&city=Warri&color=%23c6873a&font=Archivo)
+ *     and then as
+ *     postMessage { type: "zee-preview", name, city, color, font } from
  *     zeewebstudio.com on every change. Only zeewebstudio.com (plus
  *     localhost / Vercel previews for testing) is accepted.
  *   - Name/city: every text occurrence of CONFIG.originalNames /
@@ -28,6 +29,10 @@
  *     visitor's colour. CSS variables are also set on <html>:
  *     --preview-brand, --preview-brand-dark, --preview-brand-soft,
  *     --preview-on-brand.
+ *   - Font: `font` must be one of Inter, Plus Jakarta Sans,
+ *     Playfair Display or Archivo. The chosen Google Font is loaded
+ *     and applied to headings and body; an empty, missing or
+ *     unrecognised font restores this site's default fonts.
  *   - On mount it posts { type: "zee-preview-ready" } to the parent so
  *     zeewebstudio.com can answer with the current branding.
  */
@@ -51,7 +56,24 @@ const CONFIG = {
 
 import { useEffect } from "react";
 
-type Branding = { name: string; city: string; color: string };
+type Branding = { name: string; city: string; color: string; font: string };
+
+// The only font families the customiser may switch this site to.
+// Anything else (including empty/missing) restores the site default.
+const ALLOWED_FONTS = [
+  "Inter",
+  "Plus Jakarta Sans",
+  "Playfair Display",
+  "Archivo",
+] as const;
+
+function cleanFont(value: unknown): string {
+  if (typeof value !== "string") return "";
+  const wanted = value.trim().replace(/\s+/g, " ").toLowerCase();
+  return (
+    ALLOWED_FONTS.find((family) => family.toLowerCase() === wanted) ?? ""
+  );
+}
 
 const ALLOWED_ORIGINS = new Set([
   "https://www.zeewebstudio.com",
@@ -90,12 +112,14 @@ function parseBranding(raw: {
   name?: unknown;
   city?: unknown;
   color?: unknown;
+  font?: unknown;
 }): Branding {
   const color = clean(raw.color, 7);
   return {
     name: clean(raw.name, 80),
     city: clean(raw.city, 60),
     color: HEX.test(color) ? color.toLowerCase() : "",
+    font: cleanFont(raw.font),
   };
 }
 
@@ -130,6 +154,20 @@ function onBrandColour(hex: string): string {
   return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.55 ? "#17231c" : "#f2eee3";
 }
 
+const FONT_LINK_ID = "zee-preview-font";
+const FONT_STYLE_ID = "zee-preview-font-override";
+// This site loads Sora (headings) + Inter (body) via next/font as
+// --font-sora / --font-inter on <html>, and globals.css maps them to
+// Tailwind's --font-display / --font-sans (headings use
+// var(--font-display), body uses font-sans). Overriding all four
+// variables inline on <html> therefore re-fonts the whole site, and
+// removing the inline values restores the defaults exactly. The
+// injected rule below is belt-and-braces for any element that sets
+// its own font-family.
+const FONT_CSS = `
+body,h1,h2,h3,h4,h5,h6,button,input,select,textarea{font-family:var(--preview-font)!important}
+`;
+
 const HELPER_STYLE_ID = "zee-preview-branding-helpers";
 const HELPER_CSS = `
 [data-zee-accent~="bg"]{background-color:var(--preview-brand)!important;color:var(--preview-on-brand)!important}
@@ -142,7 +180,7 @@ const HELPER_CSS = `
 
 export default function PreviewBranding() {
   useEffect(() => {
-    let current: Branding = { name: "", city: "", color: "" };
+    let current: Branding = { name: "", city: "", color: "", font: "" };
     let applying = false;
     const originalTitle = document.title;
     // Original text of every text node we have touched, so a new
@@ -250,12 +288,58 @@ export default function PreviewBranding() {
       });
     }
 
+    function applyFont(font: string) {
+      const root = document.documentElement;
+      const variables = [
+        "--preview-font",
+        "--font-sora",
+        "--font-inter",
+        "--font-display",
+        "--font-sans",
+      ];
+      if (!font) {
+        // Empty/missing/invalid: remove every trace of the override
+        // so the site's own Sora/Inter defaults apply again.
+        document.getElementById(FONT_LINK_ID)?.remove();
+        document.getElementById(FONT_STYLE_ID)?.remove();
+        variables.forEach((name) => root.style.removeProperty(name));
+        return;
+      }
+      const href =
+        "https://fonts.googleapis.com/css2?family=" +
+        encodeURIComponent(font).replace(/%20/g, "+") +
+        ":wght@400..800&display=swap";
+      let link = document.getElementById(
+        FONT_LINK_ID,
+      ) as HTMLLinkElement | null;
+      if (!link) {
+        link = document.createElement("link");
+        link.id = FONT_LINK_ID;
+        link.rel = "stylesheet";
+        document.head.appendChild(link);
+      }
+      if (link.href !== href) link.href = href;
+      const fallback =
+        font === "Playfair Display"
+          ? "Georgia, 'Times New Roman', serif"
+          : "ui-sans-serif, system-ui, sans-serif";
+      const stack = `'${font}', ${fallback}`;
+      variables.forEach((name) => root.style.setProperty(name, stack));
+      if (!document.getElementById(FONT_STYLE_ID)) {
+        const style = document.createElement("style");
+        style.id = FONT_STYLE_ID;
+        style.textContent = FONT_CSS;
+        document.head.appendChild(style);
+      }
+    }
+
     function apply(branding: Branding) {
       current = branding;
       applying = true;
       try {
         if (branding.color) tagAccentElements();
         applyText(branding);
+        applyFont(branding.font);
 
         const root = document.documentElement;
         if (branding.color) {
@@ -288,6 +372,7 @@ export default function PreviewBranding() {
         name: params.get("name") ?? undefined,
         city: params.get("city") ?? undefined,
         color: params.get("color") ?? undefined,
+        font: params.get("font") ?? undefined,
       }),
     );
 
@@ -305,7 +390,8 @@ export default function PreviewBranding() {
     let timer: ReturnType<typeof setTimeout> | undefined;
     const observer = new MutationObserver(() => {
       if (applying) return;
-      if (!current.name && !current.city && !current.color) return;
+      if (!current.name && !current.city && !current.color && !current.font)
+        return;
       clearTimeout(timer);
       timer = setTimeout(() => apply(current), 120);
     });

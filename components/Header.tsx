@@ -94,8 +94,8 @@ export default function Header() {
       <div
         className={`fixed top-0 right-0 z-50 h-full w-[82%] max-w-sm lg:hidden
         bg-white/70 backdrop-blur-xl border-l border-white/40 shadow-2xl
-        transition-transform duration-300 ease-out
-        ${menuOpen ? "translate-x-0" : "translate-x-full"}`}
+        transition-[transform,visibility] duration-300 ease-out
+        ${menuOpen ? "translate-x-0 visible" : "translate-x-full invisible pointer-events-none"}`}
       >
         <div className="flex items-center justify-between h-20 px-6 border-b border-black/5">
           <span className="text-lg font-semibold text-green">

@@ -10,6 +10,7 @@ import Packages from "@/components/Packages";
 import Testimonials from "@/components/Testimonial";
 import FAQ from "@/components/Faq";
 import Contact from "@/components/Contact";
+import FinalCta from "@/components/FinalCta";
 
 export default function Home() {
   return (
@@ -25,6 +26,7 @@ export default function Home() {
       <Testimonials />
       <FAQ />
       <Contact />
+      <FinalCta />
     </SiteShell>
   );
 }

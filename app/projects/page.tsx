@@ -92,8 +92,7 @@ export default function ProjectsPage() {
     <SiteShell>
       <section className="bg-green">
         <div className="mx-auto max-w-7xl px-6 lg:px-10 py-14 lg:py-20">
-          <span className="text-sm font-medium text-amber">Projects</span>
-          <h1 className="mt-3 text-3xl sm:text-4xl lg:text-5xl font-semibold text-white tracking-tight max-w-3xl">
+          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-semibold text-white tracking-tight max-w-3xl">
             Sample solar installations across Nigeria.
           </h1>
           <p className="mt-4 text-white/70 text-lg max-w-2xl">
@@ -150,7 +149,7 @@ export default function ProjectsPage() {
             </p>
             <Link
               href="/contact"
-              className="mt-6 inline-flex items-center gap-2 bg-green text-white text-[15px] font-medium px-6 py-3.5 rounded-full hover:bg-green-light transition-colors"
+              className="mt-6 inline-flex items-center gap-2 border border-green bg-green text-white text-[15px] font-medium px-6 py-3.5 rounded-full hover:border-green-light hover:bg-green-light transition-colors"
             >
               Get a Free Quote
               <HugeiconsIcon icon={ArrowRight02Icon} size={18} className="text-amber" />

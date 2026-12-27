@@ -39,8 +39,7 @@ export default function Benefits() {
     <section className="bg-cream">
       <div className="mx-auto max-w-7xl px-6 lg:px-10 py-20 lg:py-28">
         <div className="max-w-2xl">
-          <span className="text-sm font-medium text-amber-dark">Why Solar</span>
-          <h2 className="mt-3 text-3xl sm:text-4xl font-semibold text-green tracking-tight">
+          <h2 className="text-3xl sm:text-4xl font-semibold text-green tracking-tight">
             Why Nigerian homes switch to solar and inverter backup.
           </h2>
         </div>

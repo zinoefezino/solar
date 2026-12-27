@@ -47,8 +47,7 @@ export default function AboutPage() {
     <SiteShell>
       <section className="bg-green">
         <div className="mx-auto max-w-7xl px-6 lg:px-10 py-14 lg:py-20">
-          <span className="text-sm font-medium text-amber">About</span>
-          <h1 className="mt-3 text-3xl sm:text-4xl lg:text-5xl font-semibold text-white tracking-tight max-w-3xl">
+          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-semibold text-white tracking-tight max-w-3xl">
             Power you can plan your day around.
           </h1>
           <p className="mt-4 text-white/70 text-lg max-w-2xl">
@@ -82,8 +81,7 @@ export default function AboutPage() {
         <div className="mx-auto max-w-7xl px-6 lg:px-10 py-16 lg:py-24">
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-start">
             <div>
-              <span className="text-sm font-medium text-amber-dark">Our story</span>
-              <h2 className="mt-3 text-2xl sm:text-3xl font-semibold text-green tracking-tight">
+              <h2 className="text-2xl sm:text-3xl font-semibold text-green tracking-tight">
                 Born from too many generator nights.
               </h2>
               <p className="mt-4 text-green/70 leading-relaxed">
@@ -139,7 +137,7 @@ export default function AboutPage() {
             </div>
             <Link
               href="/contact"
-              className="inline-flex items-center justify-center gap-2 bg-amber text-green text-[15px] font-semibold px-6 py-3.5 rounded-full hover:bg-amber-dark transition-colors shrink-0"
+              className="inline-flex items-center justify-center gap-2 border border-amber bg-amber text-green text-[15px] font-semibold px-6 py-3.5 rounded-full hover:border-amber-dark hover:bg-amber-dark transition-colors shrink-0"
             >
               Get a Free Quote
               <HugeiconsIcon icon={ArrowRight02Icon} size={18} />

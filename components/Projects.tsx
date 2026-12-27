@@ -45,8 +45,7 @@ export default function Projects() {
     <section className="bg-white">
       <div className="mx-auto max-w-7xl px-6 lg:px-10 py-20 lg:py-28">
         <div className="max-w-2xl">
-          <span className="text-sm font-medium text-amber-dark">Our Work</span>
-          <h2 className="mt-3 text-3xl sm:text-4xl font-semibold text-green tracking-tight">
+          <h2 className="text-3xl sm:text-4xl font-semibold text-green tracking-tight">
             Sample installations across Nigeria.
           </h2>
         </div>
@@ -69,8 +68,8 @@ export default function Projects() {
                 fill
                 className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-green/85 via-green/0 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-              <div className="absolute inset-x-0 bottom-0 p-4 lg:p-5 opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-300">
+              <div className="absolute inset-0 bg-gradient-to-t from-green/85 via-green/10 to-transparent" />
+              <div className="absolute inset-x-0 bottom-0 p-4 lg:p-5">
                 <h3 className="text-white font-semibold text-sm lg:text-base">
                   {project.title}
                 </h3>
@@ -97,7 +96,7 @@ export default function Projects() {
         <div className="mt-10 flex justify-center">
           <Link
             href="/projects"
-            className="inline-flex items-center gap-2 text-green text-[15px] font-medium px-7 py-3.5 rounded-full border border-green/15 hover:border-green/30 hover:bg-green/[0.03] transition-colors"
+            className="inline-flex items-center gap-2 bg-transparent text-green text-[15px] font-medium px-7 py-3.5 rounded-full border border-green/25 hover:border-green/50 transition-colors"
           >
             View more
             <HugeiconsIcon

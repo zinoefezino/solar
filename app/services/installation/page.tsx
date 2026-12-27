@@ -54,14 +54,12 @@ export default function InstallationPage() {
   return (
     <SiteShell>
       <PageBanner
-        eyebrow="Installation"
         title="Solar installation in Warri, start to finish."
         description="From survey to commissioning, our team delivers systems that look tidy and work hard."
         image="/hero2.jpg"
         imageAlt="Solar installation team at work"
       />
       <DetailFeatures
-        eyebrow="What to expect"
         heading="What happens during installation."
         intro="We coordinate materials, roof access, and electrical work so disruption stays low and results stay high."
         features={features}

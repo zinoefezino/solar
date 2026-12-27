@@ -2,7 +2,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import { HugeiconsIcon } from "@hugeicons/react";
-import { CheckmarkCircle02Icon } from "@hugeicons/core-free-icons";
+import {
+  ArrowRight02Icon,
+  CheckmarkCircle02Icon,
+} from "@hugeicons/core-free-icons";
 import { SAMPLE_STATS } from "@/lib/site";
 
 const marqueeItems = [
@@ -34,15 +37,25 @@ export default function Hero() {
           <div className="mt-9 flex flex-wrap items-center gap-4">
             <Link
               href="/#contact"
-              className="bg-green text-white text-[15px] font-medium px-7 py-3.5 rounded-full hover:bg-green-light transition-colors"
+              className="inline-flex items-center gap-2 border border-green bg-green text-white text-[15px] font-medium px-7 py-3.5 rounded-full hover:border-green-light hover:bg-green-light transition-colors"
             >
               Get a quote
+              <HugeiconsIcon
+                icon={ArrowRight02Icon}
+                size={18}
+                className="text-amber"
+              />
             </Link>
             <Link
               href="/#packages"
-              className="text-green text-[15px] font-medium px-7 py-3.5 rounded-full border border-green/15 hover:border-green/30 transition-colors"
+              className="inline-flex items-center gap-2 bg-transparent text-green text-[15px] font-medium px-7 py-3.5 rounded-full border border-green/25 hover:border-green/50 transition-colors"
             >
               See packages & prices
+              <HugeiconsIcon
+                icon={ArrowRight02Icon}
+                size={18}
+                className="text-amber-dark"
+              />
             </Link>
           </div>
         </div>

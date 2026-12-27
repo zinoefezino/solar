@@ -6,6 +6,7 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import {
   Call02Icon,
   Location01Icon,
+  WhatsappIcon,
 } from "@hugeicons/core-free-icons";
 import { PHONE_DISPLAY, PHONE_HREF, whatsappUrl } from "@/lib/site";
 import Reveal from "@/components/Reveal";
@@ -38,10 +39,7 @@ export default function Contact({ hideIntro = false }: ContactProps) {
       <div className="mx-auto max-w-7xl px-6 lg:px-10 py-20 lg:py-28">
         <div className="grid lg:grid-cols-2 gap-14 lg:gap-20">
           <div>
-            <span className="text-sm font-medium text-amber-dark">
-              {hideIntro ? "Send a message" : "Get Started"}
-            </span>
-            <h2 className="mt-3 text-3xl sm:text-4xl font-semibold text-green tracking-tight">
+            <h2 className="text-3xl sm:text-4xl font-semibold text-green tracking-tight">
               {hideIntro
                 ? "Request a free quote."
                 : "Ready for power you can count on?"}
@@ -157,8 +155,13 @@ export default function Contact({ hideIntro = false }: ContactProps) {
 
                 <button
                   type="submit"
-                  className="w-full bg-green text-white font-medium py-3.5 rounded-full hover:bg-green-light transition-colors"
+                  className="inline-flex w-full items-center justify-center gap-2 border border-green bg-green text-white font-medium py-3.5 rounded-full hover:border-green-light hover:bg-green-light transition-colors"
                 >
+                  <HugeiconsIcon
+                    icon={WhatsappIcon}
+                    size={19}
+                    className="text-amber"
+                  />
                   Send quote request on WhatsApp
                 </button>
               </form>

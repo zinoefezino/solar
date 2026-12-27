@@ -62,8 +62,7 @@ export default function Packages() {
     <section id="packages" className="bg-white scroll-mt-24">
       <div className="mx-auto max-w-7xl px-6 lg:px-10 py-20 lg:py-28">
         <div className="max-w-2xl">
-          <span className="text-sm font-medium text-amber-dark">Packages</span>
-          <h2 className="mt-3 text-3xl sm:text-4xl font-semibold text-green tracking-tight">
+          <h2 className="text-3xl sm:text-4xl font-semibold text-green tracking-tight">
             Solar packages by kVA and price.
           </h2>
           <p className="mt-4 text-green/70 text-lg">
@@ -145,14 +144,18 @@ export default function Packages() {
               </ul>
               <Link
                 href="/#contact"
-                className={`mt-8 inline-flex items-center justify-center gap-2 text-[15px] font-medium px-5 py-3 rounded-full transition-colors ${
+                className={`mt-8 inline-flex items-center justify-center gap-2 border text-[15px] font-medium px-5 py-3 rounded-full transition-colors ${
                   pkg.highlight
-                    ? "bg-amber text-green hover:bg-amber-dark"
-                    : "bg-green text-white hover:bg-green-light"
+                    ? "border-amber bg-amber text-green hover:border-amber-dark hover:bg-amber-dark"
+                    : "border-green bg-green text-white hover:border-green-light hover:bg-green-light"
                 }`}
               >
                 Request this package
-                <HugeiconsIcon icon={ArrowRight02Icon} size={18} />
+                <HugeiconsIcon
+                  icon={ArrowRight02Icon}
+                  size={18}
+                  className={pkg.highlight ? undefined : "text-amber"}
+                />
               </Link>
             </div>
             </Reveal>

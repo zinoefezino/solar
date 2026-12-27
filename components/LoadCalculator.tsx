@@ -162,10 +162,7 @@ export default function LoadCalculator() {
       <section id="calculator" className="overflow-x-clip bg-cream scroll-mt-24">
         <div className="mx-auto max-w-7xl px-6 lg:px-10 py-20 lg:py-28">
           <div className="max-w-2xl">
-            <span className="text-sm font-medium text-amber-dark">
-              Load calculator
-            </span>
-            <h2 className="mt-3 text-3xl sm:text-4xl font-semibold text-green tracking-tight">
+            <h2 className="text-3xl sm:text-4xl font-semibold text-green tracking-tight">
               What do you want to power?
             </h2>
             <p className="mt-4 text-green/70 text-lg">
@@ -212,10 +209,10 @@ export default function LoadCalculator() {
                         onClick={() =>
                           setQuantity(appliance.id, active ? 0 : 1, appliance.max)
                         }
-                        className={`w-7 h-7 shrink-0 rounded-full flex items-center justify-center ring-1 transition-colors ${
+                        className={`w-7 h-7 shrink-0 rounded-full flex items-center justify-center border transition-colors ${
                           active
-                            ? "bg-green text-white ring-green"
-                            : "bg-white text-transparent ring-green/25 hover:ring-green/50"
+                            ? "border-green bg-green text-amber"
+                            : "border-green/25 bg-transparent text-transparent hover:border-green/50"
                         }`}
                       >
                         <HugeiconsIcon icon={Tick02Icon} size={16} />
@@ -229,7 +226,7 @@ export default function LoadCalculator() {
                           aria-label={`One less ${appliance.label}`}
                           disabled={qty === 0}
                           onClick={() => setQuantity(appliance.id, qty - 1, appliance.max)}
-                          className="w-9 h-9 rounded-full ring-1 ring-green/15 flex items-center justify-center text-green disabled:opacity-30 hover:bg-cream transition-colors"
+                          className="w-9 h-9 rounded-full border border-green/20 bg-transparent flex items-center justify-center text-green disabled:opacity-30 hover:border-green/45 transition-colors"
                         >
                           <HugeiconsIcon icon={MinusSignIcon} size={16} />
                         </button>
@@ -244,7 +241,7 @@ export default function LoadCalculator() {
                           aria-label={`One more ${appliance.label}`}
                           disabled={qty >= appliance.max}
                           onClick={() => setQuantity(appliance.id, qty + 1, appliance.max)}
-                          className="w-9 h-9 rounded-full ring-1 ring-green/15 flex items-center justify-center text-green disabled:opacity-30 hover:bg-cream transition-colors"
+                          className="w-9 h-9 rounded-full border border-green/20 bg-transparent flex items-center justify-center text-green disabled:opacity-30 hover:border-green/45 transition-colors"
                         >
                           <HugeiconsIcon icon={PlusSignIcon} size={16} />
                         </button>
@@ -297,12 +294,9 @@ export default function LoadCalculator() {
                 href={whatsappUrl(quoteMessage)}
                 target="_blank"
                 rel="noreferrer"
-                className="mt-6 inline-flex w-full max-w-full items-center justify-center gap-2 text-center bg-amber text-green text-sm sm:text-[15px] font-semibold px-4 sm:px-5 py-3.5 rounded-full hover:bg-amber-dark transition-colors"
+                className="mt-6 inline-flex w-full max-w-full items-center justify-center gap-2 text-center border border-amber bg-amber text-green text-[15px] font-semibold px-5 py-3.5 rounded-full hover:border-amber-dark hover:bg-amber-dark transition-colors"
               >
-                <span className="sm:hidden">Get my quote</span>
-                <span className="hidden sm:inline">
-                  Send this load for a WhatsApp quote
-                </span>
+                Get my quote
                 <HugeiconsIcon icon={ArrowRight02Icon} size={18} className="shrink-0" />
               </a>
               <p className="mt-4 text-xs text-white/55 leading-relaxed">
@@ -319,10 +313,7 @@ export default function LoadCalculator() {
       <section id="savings" className="overflow-x-clip bg-white scroll-mt-24">
         <div className="mx-auto max-w-7xl px-6 lg:px-10 py-20 lg:py-28">
           <div className="max-w-2xl">
-            <span className="text-sm font-medium text-amber-dark">
-              Generator vs solar
-            </span>
-            <h2 className="mt-3 text-3xl sm:text-4xl font-semibold text-green tracking-tight">
+            <h2 className="text-3xl sm:text-4xl font-semibold text-green tracking-tight">
               What your generator really costs you.
             </h2>
             <p className="mt-4 text-green/70 text-lg">
@@ -397,10 +388,10 @@ export default function LoadCalculator() {
                       type="button"
                       aria-pressed={selected}
                       onClick={() => setChosenPackageId(pkg.id)}
-                      className={`px-4 py-2.5 rounded-full text-sm font-medium ring-1 transition-colors ${
+                      className={`px-4 py-2.5 rounded-full border text-sm font-medium transition-colors ${
                         selected
-                          ? "bg-green text-white ring-green"
-                          : "bg-white text-green ring-green/20 hover:ring-green/50"
+                          ? "border-green bg-green text-white"
+                          : "border-green/25 bg-transparent text-green hover:border-green/50"
                       }`}
                     >
                       {pkg.kva} kVA · {naira(pkg.price)}
@@ -447,12 +438,9 @@ export default function LoadCalculator() {
                 href={whatsappUrl(savingsMessage)}
                 target="_blank"
                 rel="noreferrer"
-                className="mt-7 inline-flex w-full max-w-full items-center justify-center gap-2 text-center bg-amber text-green text-sm sm:text-[15px] font-semibold px-4 sm:px-5 py-3.5 rounded-full hover:bg-amber-dark transition-colors"
+                className="mt-7 inline-flex w-full max-w-full items-center justify-center gap-2 text-center border border-amber bg-amber text-green text-[15px] font-semibold px-5 py-3.5 rounded-full hover:border-amber-dark hover:bg-amber-dark transition-colors"
               >
-                <span className="sm:hidden">Chat on WhatsApp</span>
-                <span className="hidden sm:inline">
-                  Talk through my numbers on WhatsApp
-                </span>
+                Chat on WhatsApp
                 <HugeiconsIcon icon={ArrowRight02Icon} size={18} className="shrink-0" />
               </a>
               <p className="mt-4 text-xs text-white/55 leading-relaxed">

@@ -5,6 +5,7 @@ import Products from "@/components/Products";
 import Benefits from "@/components/Benefits";
 import HowItWorks from "@/components/HowItWorks";
 import Projects from "@/components/Projects";
+import LoadCalculator from "@/components/LoadCalculator";
 import Packages from "@/components/Packages";
 import Testimonials from "@/components/Testimonial";
 import FAQ from "@/components/Faq";
@@ -19,6 +20,7 @@ export default function Home() {
       <Benefits />
       <HowItWorks />
       <Projects />
+      <LoadCalculator />
       <Packages />
       <Testimonials />
       <FAQ />

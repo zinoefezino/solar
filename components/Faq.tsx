@@ -63,8 +63,7 @@ export default function FAQ() {
         <div className="grid lg:grid-cols-5 gap-12">
           {/* Left panel */}
           <div className="lg:col-span-2">
-            <span className="text-sm font-medium text-amber-dark">FAQ</span>
-            <h2 className="mt-3 text-3xl sm:text-4xl font-semibold text-green tracking-tight">
+            <h2 className="text-3xl sm:text-4xl font-semibold text-green tracking-tight">
               Solar questions Nigerian homes ask.
             </h2>
             <p className="mt-4 text-green/70 leading-relaxed max-w-sm">

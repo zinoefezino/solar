@@ -8,6 +8,7 @@ import {
   Cancel01Icon,
   Call02Icon,
   ArrowRight01Icon,
+  ArrowRight02Icon,
 } from "@hugeicons/core-free-icons";
 import { PHONE_DISPLAY, PHONE_HREF } from "@/lib/site";
 
@@ -64,9 +65,14 @@ export default function Header() {
             </a>
             <Link
               href="/contact"
-              className="bg-green text-white text-[15px] font-medium px-5 py-2.5 rounded-full hover:bg-green-light transition-colors"
+              className="inline-flex items-center gap-2 border border-green bg-green text-white text-[15px] font-medium px-5 py-2.5 rounded-full hover:border-green-light hover:bg-green-light transition-colors"
             >
               Get a quote
+              <HugeiconsIcon
+                icon={ArrowRight02Icon}
+                size={17}
+                className="text-amber"
+              />
             </Link>
           </div>
 
@@ -139,9 +145,14 @@ export default function Header() {
           <Link
             href="/contact"
             onClick={() => setMenuOpen(false)}
-            className="bg-green text-white text-center text-[15px] font-medium px-5 py-3.5 rounded-full"
+            className="inline-flex items-center justify-center gap-2 border border-green bg-green text-white text-center text-[15px] font-medium px-5 py-3.5 rounded-full"
           >
             Get a quote
+            <HugeiconsIcon
+              icon={ArrowRight02Icon}
+              size={18}
+              className="text-amber"
+            />
           </Link>
         </div>
       </div>

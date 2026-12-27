@@ -54,14 +54,12 @@ export default function MaintenancePage() {
   return (
     <SiteShell>
       <PageBanner
-        eyebrow="Maintenance"
         title="Keep every watt earning its keep."
         description="Proactive care so dust, loose connections, and settings drift never cut into your savings."
         image="/hero.jpg"
         imageAlt="Solar system maintenance"
       />
       <DetailFeatures
-        eyebrow="Ongoing care"
         heading="Support after the install day."
         intro="A well maintained system lasts longer and produces more. Our plans make that routine, not reactive."
         features={features}

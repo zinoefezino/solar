@@ -62,10 +62,7 @@ export default function Testimonials() {
     <section className="bg-cream">
       <div className="mx-auto max-w-7xl px-6 lg:px-10 py-20 lg:py-28">
         <div className="max-w-2xl">
-          <span className="text-sm font-medium text-amber-dark">
-            Sample customer stories
-          </span>
-          <h2 className="mt-3 text-3xl sm:text-4xl font-semibold text-green tracking-tight">
+          <h2 className="text-3xl sm:text-4xl font-semibold text-green tracking-tight">
             What customers say after switching from generator.
           </h2>
         </div>

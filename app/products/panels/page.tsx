@@ -54,14 +54,12 @@ export default function PanelsPage() {
   return (
     <SiteShell>
       <PageBanner
-        eyebrow="Solar Panels"
         title="Capture more of every sunny hour."
         description="High efficiency panels sized for Nigerian homes, estates, and commercial roofs."
         image="/solar.jpg"
         imageAlt="Solar panels installed on a roof"
       />
       <DetailFeatures
-        eyebrow="Why our panels"
         heading="Built for real world Nigerian conditions."
         intro="We specify modules that balance efficiency, durability, and value so your system produces reliably for years."
         features={features}

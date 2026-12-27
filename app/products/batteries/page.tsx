@@ -54,14 +54,12 @@ export default function BatteriesPage() {
   return (
     <SiteShell>
       <PageBanner
-        eyebrow="Batteries"
         title="Power that lasts past sundown."
         description="Reliable storage so outages become a non event for your home or business."
         image="/battery.jpg"
         imageAlt="Solar battery storage system"
       />
       <DetailFeatures
-        eyebrow="Why our batteries"
         heading="Storage you can count on every evening."
         intro="We specify battery banks for cycle life, safety, and the loads that matter most to you."
         features={features}

@@ -36,10 +36,7 @@ export default function HowItWorks() {
     <section className="bg-white">
       <div className="mx-auto max-w-7xl px-6 lg:px-10 py-20 lg:py-28">
         <div className="max-w-2xl">
-          <span className="text-sm font-medium text-amber-dark">
-            How It Works
-          </span>
-          <h2 className="mt-3 text-3xl sm:text-4xl font-semibold text-green tracking-tight">
+          <h2 className="text-3xl sm:text-4xl font-semibold text-green tracking-tight">
             How installation works, from survey to switch-on.
           </h2>
         </div>
@@ -49,14 +46,16 @@ export default function HowItWorks() {
           <div className="hidden sm:block absolute top-6 left-[16.5%] right-[16.5%] h-px bg-green/15" />
 
           {steps.map((step, i) => (
-            <Reveal key={step.number} delay={i * 100} className="relative">
-              <div className="w-12 h-12 rounded-full bg-green flex items-center justify-center relative z-10">
-                <HugeiconsIcon
-                  icon={step.icon}
-                  size={22}
-                  className="text-white"
-                />
-              </div>
+            <div key={step.number} className="relative">
+              <Reveal delay={i * 100} className="relative z-10 w-12">
+                <div className="w-12 h-12 rounded-full bg-green flex items-center justify-center">
+                  <HugeiconsIcon
+                    icon={step.icon}
+                    size={22}
+                    className="text-amber"
+                  />
+                </div>
+              </Reveal>
               <span className="block mt-5 text-sm font-medium text-amber-dark">
                 {step.number}
               </span>
@@ -66,7 +65,7 @@ export default function HowItWorks() {
               <p className="mt-2 text-sm text-green/70 leading-relaxed">
                 {step.description}
               </p>
-            </Reveal>
+            </div>
           ))}
         </div>
       </div>

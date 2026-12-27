@@ -54,14 +54,12 @@ export default function InvertersPage() {
   return (
     <SiteShell>
       <PageBanner
-        eyebrow="Inverters"
         title="The brain of your power system."
         description="Smart hybrid inverters that keep solar, storage, and the grid working together."
         image="/inverter.jpg"
         imageAlt="Hybrid solar inverter"
       />
       <DetailFeatures
-        eyebrow="Why our inverters"
         heading="Smooth power when the grid is unreliable."
         intro="Our hybrid inverters are chosen for clean output, fast backup, and easy monitoring so you stay in control."
         features={features}

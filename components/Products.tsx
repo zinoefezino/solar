@@ -53,10 +53,7 @@ export default function Products() {
       <div className="mx-auto max-w-7xl px-6 lg:px-10 py-20 lg:py-28">
         <div className="flex items-end justify-between gap-6 flex-wrap">
           <div className="max-w-2xl">
-            <span className="text-sm font-medium text-amber-dark">
-              What We Offer
-            </span>
-            <h2 className="mt-3 text-3xl sm:text-4xl font-semibold text-green tracking-tight">
+            <h2 className="text-3xl sm:text-4xl font-semibold text-green tracking-tight">
               Panels, inverters, batteries and installation.
             </h2>
             <p className="mt-4 text-green/70 text-lg">
@@ -70,14 +67,14 @@ export default function Products() {
             <button
               onClick={() => scroll("left")}
               aria-label="Scroll left"
-              className="h-11 w-11 flex items-center justify-center rounded-full border border-green/15 text-green hover:border-green/30 transition-colors"
+              className="h-11 w-11 flex items-center justify-center rounded-full border border-green/25 bg-transparent text-amber-dark hover:border-green/50 transition-colors"
             >
               <HugeiconsIcon icon={ArrowLeft02Icon} size={18} />
             </button>
             <button
               onClick={() => scroll("right")}
               aria-label="Scroll right"
-              className="h-11 w-11 flex items-center justify-center rounded-full border border-green/15 text-green hover:border-green/30 transition-colors"
+              className="h-11 w-11 flex items-center justify-center rounded-full border border-green/25 bg-transparent text-amber-dark hover:border-green/50 transition-colors"
             >
               <HugeiconsIcon icon={ArrowRight02Icon} size={18} />
             </button>

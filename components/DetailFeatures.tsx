@@ -12,7 +12,6 @@ type Feature = {
 };
 
 type DetailFeaturesProps = {
-  eyebrow: string;
   heading: string;
   intro: string;
   features: Feature[];
@@ -20,7 +19,6 @@ type DetailFeaturesProps = {
 };
 
 export default function DetailFeatures({
-  eyebrow,
   heading,
   intro,
   features,
@@ -30,8 +28,7 @@ export default function DetailFeatures({
     <section className="bg-white">
       <div className="mx-auto max-w-7xl px-6 lg:px-10 py-16 lg:py-24">
         <div className="max-w-2xl">
-          <span className="text-sm font-medium text-amber-dark">{eyebrow}</span>
-          <h2 className="mt-3 text-2xl sm:text-3xl font-semibold text-green tracking-tight">
+          <h2 className="text-2xl sm:text-3xl font-semibold text-green tracking-tight">
             {heading}
           </h2>
           <p className="mt-4 text-green/70 text-lg leading-relaxed">{intro}</p>
@@ -62,7 +59,7 @@ export default function DetailFeatures({
         <div className="mt-12 flex flex-wrap gap-4">
           <Link
             href="/contact"
-            className="inline-flex items-center gap-2 bg-green text-white text-[15px] font-medium px-6 py-3.5 rounded-full hover:bg-green-light transition-colors"
+            className="inline-flex items-center gap-2 border border-green bg-green text-white text-[15px] font-medium px-6 py-3.5 rounded-full hover:border-green-light hover:bg-green-light transition-colors"
           >
             {ctaLabel}
             <HugeiconsIcon icon={ArrowRight02Icon} size={18} className="text-amber" />

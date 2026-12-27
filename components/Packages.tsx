@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { HugeiconsIcon } from "@hugeicons/react";
 import {
   Home01Icon,
@@ -7,64 +6,69 @@ import {
   Tick02Icon,
   ArrowRight02Icon,
 } from "@hugeicons/core-free-icons";
+import { whatsappUrl } from "@/lib/site";
 
 const packages = [
   {
-    name: "Home Starter",
+    name: "1.5 kVA Home Starter",
     icon: Home01Icon,
     description:
-      "A compact system for apartments and small homes that need lights, fans, and essentials covered.",
-    price: "From $1,850",
+      "For flats and small homes that need the essentials covered when NEPA goes.",
+    price: "From ₦1,850,000",
     highlight: false,
+    powers: "Powers: lights, fans, TV, Wi-Fi, phones and a fridge",
     includes: [
-      "3 to 5 kW solar array",
-      "Hybrid inverter",
-      "Battery backup for essentials",
-      "Professional installation",
+      "1.5 kVA hybrid inverter",
+      "5 kWh lithium battery",
+      "4 × 550W solar panels (2.2 kWp)",
+      "Mounting, wiring and installation",
     ],
   },
   {
-    name: "Home Plus",
+    name: "3.5 kVA Home Plus",
     icon: Home02Icon,
     description:
-      "Full home coverage with stronger storage so you stay powered through longer outages.",
-    price: "From $3,450",
+      "For family homes that want longer backup and one AC running with the essentials.",
+    price: "From ₦3,450,000",
     highlight: true,
+    powers: "Powers: lights, fans, TV, fridge, freezer, washing machine and 1 AC",
     includes: [
-      "5 to 8 kW solar array",
-      "Smart hybrid inverter",
-      "Extended battery bank",
-      "Monitoring app and support",
+      "3.5 kVA hybrid inverter",
+      "10 kWh lithium battery",
+      "8 × 550W solar panels (4.4 kWp)",
+      "Monitoring app and installation",
     ],
   },
   {
-    name: "Business",
+    name: "7.5 kVA Business",
     icon: Building02Icon,
     description:
-      "Scaled systems for shops, offices, and clinics that cannot afford downtime.",
-    price: "From $7,500",
+      "For shops, offices and clinics that cannot afford downtime during opening hours.",
+    price: "From ₦7,500,000",
     highlight: false,
+    powers: "Powers: lights, fans, fridges/freezers, POS, computers, pump and 2–3 ACs",
     includes: [
-      "Custom commercial sizing",
-      "Three phase ready options",
-      "Priority maintenance plan",
-      "On site training for staff",
+      "7.5 kVA hybrid inverter",
+      "15 kWh lithium battery",
+      "14 × 550W solar panels (7.7 kWp)",
+      "Priority maintenance and staff handover",
     ],
   },
 ];
 
 export default function Packages() {
   return (
-    <section className="bg-white">
+    <section id="packages" className="bg-white scroll-mt-24">
       <div className="mx-auto max-w-7xl px-6 lg:px-10 py-20 lg:py-28">
         <div className="max-w-2xl">
           <span className="text-sm font-medium text-amber-dark">Packages</span>
           <h2 className="mt-3 text-3xl sm:text-4xl font-semibold text-green tracking-tight">
-            Clear starting points for every budget.
+            Solar packages by kVA and price.
           </h2>
           <p className="mt-4 text-green/70 text-lg">
-            Final pricing depends on your site survey. These packages give you a
-            sense of scope before your free consultation.
+            Sample prices in naira, including panels, inverter, battery and
+            installation. Your final quote depends on your load, roof and
+            cable distance after a site survey.
           </p>
         </div>
 
@@ -109,6 +113,15 @@ export default function Packages() {
               >
                 {pkg.price}
               </p>
+              <p
+                className={`mt-5 rounded-2xl px-4 py-3 text-sm font-medium ${
+                  pkg.highlight
+                    ? "bg-white/10 text-white"
+                    : "bg-amber/10 text-green"
+                }`}
+              >
+                {pkg.powers}
+              </p>
               <ul className="mt-6 space-y-3 flex-1">
                 {pkg.includes.map((item) => (
                   <li key={item} className="flex items-start gap-2.5 text-sm">
@@ -129,17 +142,21 @@ export default function Packages() {
                   </li>
                 ))}
               </ul>
-              <Link
-                href="/contact"
+              <a
+                href={whatsappUrl(
+                  `Hi, I saw the solar sample website. I want a quote for the ${pkg.name} package (${pkg.price}).`,
+                )}
+                target="_blank"
+                rel="noreferrer"
                 className={`mt-8 inline-flex items-center justify-center gap-2 text-[15px] font-medium px-5 py-3 rounded-full transition-colors ${
                   pkg.highlight
                     ? "bg-amber text-green hover:bg-amber-dark"
                     : "bg-green text-white hover:bg-green-light"
                 }`}
               >
-                Request a quote
+                Quote this package on WhatsApp
                 <HugeiconsIcon icon={ArrowRight02Icon} size={18} />
-              </Link>
+              </a>
             </div>
           ))}
         </div>

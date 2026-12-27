@@ -19,7 +19,7 @@ const steps = [
     icon: ToolsIcon,
     title: "Installation",
     description:
-      "Certified installers handle permits, mounting, wiring, and setup, usually complete in 1 to 3 days.",
+      "Our installers handle mounting, wiring and setup, usually complete in 1 to 3 days.",
   },
   {
     number: "03",
@@ -39,7 +39,7 @@ export default function HowItWorks() {
             How It Works
           </span>
           <h2 className="mt-3 text-3xl sm:text-4xl font-semibold text-green tracking-tight">
-            From first call to full power, in three steps.
+            How installation works, from survey to switch-on.
           </h2>
         </div>
 

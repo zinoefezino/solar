@@ -40,7 +40,7 @@ export default function Benefits() {
         <div className="max-w-2xl">
           <span className="text-sm font-medium text-amber-dark">Why Solar</span>
           <h2 className="mt-3 text-3xl sm:text-4xl font-semibold text-green tracking-tight">
-            Built for savings and peace of mind.
+            Why Nigerian homes switch to solar and inverter backup.
           </h2>
         </div>
 

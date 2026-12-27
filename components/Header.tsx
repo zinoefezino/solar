@@ -9,6 +9,7 @@ import {
   Call02Icon,
   ArrowRight01Icon,
 } from "@hugeicons/core-free-icons";
+import { PHONE_DISPLAY, PHONE_HREF, whatsappUrl } from "@/lib/site";
 
 const navLinks = [
   { label: "Home", href: "/" },
@@ -51,7 +52,7 @@ export default function Header() {
 
           <div className="hidden lg:flex items-center gap-6">
             <a
-              href="tel:+2340000000000"
+              href={PHONE_HREF}
               className="flex items-center gap-2 text-green"
             >
               <HugeiconsIcon
@@ -59,14 +60,16 @@ export default function Header() {
                 size={22}
                 className="text-amber"
               />
-              <span className="text-[15px] font-medium">+234 000 000 0000</span>
+              <span className="text-[15px] font-medium">{PHONE_DISPLAY}</span>
             </a>
-            <Link
-              href="/contact"
+            <a
+              href={whatsappUrl()}
+              target="_blank"
+              rel="noreferrer"
               className="bg-green text-white text-[15px] font-medium px-5 py-2.5 rounded-full hover:bg-green-light transition-colors"
             >
-              Get a Free Quote
-            </Link>
+              WhatsApp quote
+            </a>
           </div>
 
           <button
@@ -129,18 +132,21 @@ export default function Header() {
 
         <div className="px-6 mt-8 flex flex-col gap-4">
           <a
-            href="tel:+2340000000000"
+            href={PHONE_HREF}
             className="flex items-center gap-2 text-green"
           >
             <HugeiconsIcon icon={Call02Icon} size={20} className="text-amber" />
-            +234 000 000 0000
+            {PHONE_DISPLAY}
           </a>
-          <Link
-            href="/contact"
+          <a
+            href={whatsappUrl()}
+            target="_blank"
+            rel="noreferrer"
+            onClick={() => setMenuOpen(false)}
             className="bg-green text-white text-center text-[15px] font-medium px-5 py-3.5 rounded-full"
           >
-            Get a Free Quote
-          </Link>
+            WhatsApp quote
+          </a>
         </div>
       </div>
     </header>

@@ -23,7 +23,7 @@ const testimonials = [
     role: "Clinic admin",
     location: "Port Harcourt, Rivers",
     quote:
-      "They sized the system, handled the paperwork, and had us running in days, not weeks.",
+      "They sized the system for our clinic load and had us running in days, not weeks.",
   },
 ];
 
@@ -62,10 +62,10 @@ export default function Testimonials() {
       <div className="mx-auto max-w-7xl px-6 lg:px-10 py-20 lg:py-28">
         <div className="max-w-2xl">
           <span className="text-sm font-medium text-amber-dark">
-            Customer Stories
+            Sample customer stories
           </span>
           <h2 className="mt-3 text-3xl sm:text-4xl font-semibold text-green tracking-tight">
-            What our customers say.
+            What customers say after switching from generator.
           </h2>
         </div>
 

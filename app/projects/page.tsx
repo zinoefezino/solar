@@ -28,7 +28,7 @@ const projects = [
     title: "Port Harcourt Clinic",
     location: "Rivers, Nigeria",
     type: "Healthcare",
-    image: "/install.jpg",
+    image: "/hero2.jpg",
   },
   {
     title: "Abuja Estate",
@@ -58,7 +58,7 @@ const projects = [
     title: "Ibadan Warehouse",
     location: "Oyo, Nigeria",
     type: "Industrial",
-    image: "/install.jpg",
+    image: "/solar.jpg",
   },
   {
     title: "Asaba Townhouse",
@@ -93,11 +93,11 @@ export default function ProjectsPage() {
         <div className="mx-auto max-w-7xl px-6 lg:px-10 py-14 lg:py-20">
           <span className="text-sm font-medium text-amber">Projects</span>
           <h1 className="mt-3 text-3xl sm:text-4xl lg:text-5xl font-semibold text-white tracking-tight max-w-3xl">
-            Installations across Nigeria.
+            Sample solar installations across Nigeria.
           </h1>
           <p className="mt-4 text-white/70 text-lg max-w-2xl">
-            Homes, clinics, shops, and offices running on systems we designed
-            and commissioned.
+            Sample homes, clinics, shops and offices, shown to illustrate
+            the kinds of systems we design and commission.
           </p>
         </div>
       </section>

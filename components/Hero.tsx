@@ -3,15 +3,17 @@ import Image from "next/image";
 import Link from "next/link";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { CheckmarkCircle02Icon } from "@hugeicons/core-free-icons";
+import { whatsappUrl } from "@/lib/site";
 
 const marqueeItems = [
   "10 year warranty",
   "Certified installers",
   "24/7 monitoring",
   "Battery storage",
-  "Grid-tied systems",
+  "Warri based team",
   "Free site survey",
-  "Financing available",
+  "Instalment plans",
+  "Zinc and tiled roofs",
 ];
 
 export default function Hero() {
@@ -25,21 +27,25 @@ export default function Hero() {
           </h1>
 
           <p className="mt-6 text-lg text-green/70 max-w-md">
-            Solar power and battery storage for homes and businesses.
+            Solar and inverter systems for Warri homes and businesses, with
+            sample packages from ₦1,850,000 and backup for lights, fans,
+            fridges and AC.
           </p>
 
           <div className="mt-9 flex flex-wrap items-center gap-4">
-            <Link
-              href="/contact"
+            <a
+              href={whatsappUrl()}
+              target="_blank"
+              rel="noreferrer"
               className="bg-green text-white text-[15px] font-medium px-7 py-3.5 rounded-full hover:bg-green-light transition-colors"
             >
-              Get a Free Quote
-            </Link>
+              Get a WhatsApp quote
+            </a>
             <Link
-              href="/products"
+              href="/#packages"
               className="text-green text-[15px] font-medium px-7 py-3.5 rounded-full border border-green/15 hover:border-green/30 transition-colors"
             >
-              View Systems
+              See packages & prices
             </Link>
           </div>
         </div>
@@ -66,10 +72,10 @@ export default function Hero() {
 
           <div className="absolute -bottom-4 left-4 sm:left-6 z-10 rounded-2xl bg-white px-4 py-3 shadow-lg shadow-green/10 ring-1 ring-black/5">
             <div className="text-xl sm:text-2xl font-semibold text-green leading-none">
-              100+
+              1,200+
             </div>
             <div className="mt-1 text-xs sm:text-sm text-green/60">
-              Solars installed
+              Systems installed
             </div>
           </div>
         </div>

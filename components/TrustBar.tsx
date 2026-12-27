@@ -14,7 +14,7 @@ const stats = [
   },
   {
     icon: Calendar03Icon,
-    value: "12 yrs",
+    value: "8+ yrs",
     label: "In Business",
   },
   {

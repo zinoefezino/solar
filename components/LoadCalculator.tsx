@@ -159,7 +159,7 @@ export default function LoadCalculator() {
   return (
     <>
       {/* ── 1. Load calculator ─────────────────────────────────────── */}
-      <section id="calculator" className="bg-cream scroll-mt-24">
+      <section id="calculator" className="overflow-x-clip bg-cream scroll-mt-24">
         <div className="mx-auto max-w-7xl px-6 lg:px-10 py-20 lg:py-28">
           <div className="max-w-2xl">
             <span className="text-sm font-medium text-amber-dark">
@@ -175,8 +175,8 @@ export default function LoadCalculator() {
             </p>
           </div>
 
-          <div className="mt-12 grid lg:grid-cols-[1fr_380px] gap-6 items-start">
-            <ul className="grid sm:grid-cols-2 gap-4">
+          <div className="mt-12 grid min-w-0 lg:grid-cols-[minmax(0,1fr)_380px] gap-6 items-start">
+            <ul className="grid min-w-0 sm:grid-cols-2 gap-4">
               {APPLIANCES.map((appliance) => {
                 const qty = quantities[appliance.id] ?? 0;
                 const active = qty > 0;
@@ -188,7 +188,7 @@ export default function LoadCalculator() {
                     }`}
                   >
                     <div className="flex items-start justify-between gap-3">
-                      <div className="flex items-center gap-3">
+                      <div className="flex min-w-0 items-center gap-3">
                         <span
                           className={`w-11 h-11 shrink-0 rounded-xl flex items-center justify-center ${
                             active ? "bg-amber text-green" : "bg-amber/10 text-amber-dark"
@@ -259,7 +259,7 @@ export default function LoadCalculator() {
             </ul>
 
             {/* Result */}
-            <div className="rounded-3xl bg-green text-white p-7 lg:p-8 lg:sticky lg:top-28">
+            <div className="min-w-0 max-w-full rounded-3xl bg-green text-white p-6 sm:p-7 lg:p-8 lg:sticky lg:top-28">
               <p className="text-sm font-medium text-amber">Your estimated load</p>
               <p className="font-display mt-2 text-4xl font-semibold tracking-tight">
                 {totalWatts.toLocaleString("en-NG")}W
@@ -297,7 +297,7 @@ export default function LoadCalculator() {
                 href={whatsappUrl(quoteMessage)}
                 target="_blank"
                 rel="noreferrer"
-                className="mt-6 inline-flex w-full items-center justify-center gap-2 whitespace-nowrap bg-amber text-green text-sm sm:text-[15px] font-semibold px-4 sm:px-5 py-3.5 rounded-full hover:bg-amber-dark transition-colors"
+                className="mt-6 inline-flex w-full max-w-full items-center justify-center gap-2 text-center bg-amber text-green text-sm sm:text-[15px] font-semibold px-4 sm:px-5 py-3.5 rounded-full hover:bg-amber-dark transition-colors"
               >
                 <span className="sm:hidden">Get my quote</span>
                 <span className="hidden sm:inline">
@@ -316,7 +316,7 @@ export default function LoadCalculator() {
       </section>
 
       {/* ── 2. Generator vs solar savings ──────────────────────────── */}
-      <section id="savings" className="bg-white scroll-mt-24">
+      <section id="savings" className="overflow-x-clip bg-white scroll-mt-24">
         <div className="mx-auto max-w-7xl px-6 lg:px-10 py-20 lg:py-28">
           <div className="max-w-2xl">
             <span className="text-sm font-medium text-amber-dark">
@@ -331,8 +331,8 @@ export default function LoadCalculator() {
             </p>
           </div>
 
-          <div className="mt-12 grid lg:grid-cols-2 gap-6 items-start">
-            <div className="rounded-3xl bg-cream p-7 lg:p-8 ring-1 ring-green/10">
+          <div className="mt-12 grid min-w-0 lg:grid-cols-2 gap-6 items-start">
+            <div className="min-w-0 max-w-full rounded-3xl bg-cream p-6 sm:p-7 lg:p-8 ring-1 ring-green/10">
               <label
                 htmlFor="monthly-fuel"
                 className="flex items-center gap-2 text-sm font-medium text-green"
@@ -410,7 +410,7 @@ export default function LoadCalculator() {
               </div>
             </div>
 
-            <div className="rounded-3xl bg-green text-white p-7 lg:p-8">
+            <div className="min-w-0 max-w-full rounded-3xl bg-green text-white p-6 sm:p-7 lg:p-8">
               <p className="flex items-center gap-2 text-sm font-medium text-amber">
                 <HugeiconsIcon icon={PiggyBankIcon} size={18} />
                 The honest maths
@@ -419,19 +419,19 @@ export default function LoadCalculator() {
               <dl className="mt-6 space-y-5">
                 <div className="flex items-baseline justify-between gap-4 border-b border-white/10 pb-5">
                   <dt className="text-sm text-white/70">Fuel in one year</dt>
-                  <dd className="text-2xl font-semibold">{naira(yearlyFuel)}</dd>
+                  <dd className="min-w-0 break-words text-right text-xl font-semibold sm:text-2xl">{naira(yearlyFuel)}</dd>
                 </div>
                 <div className="flex items-baseline justify-between gap-4 border-b border-white/10 pb-5">
                   <dt className="text-sm text-white/70">
                     Fuel in five years, if prices stay put
                   </dt>
-                  <dd className="text-2xl font-semibold">{naira(yearlyFuel * 5)}</dd>
+                  <dd className="min-w-0 break-words text-right text-xl font-semibold sm:text-2xl">{naira(yearlyFuel * 5)}</dd>
                 </div>
                 <div className="flex items-baseline justify-between gap-4 border-b border-white/10 pb-5">
                   <dt className="text-sm text-white/70">
                     {savingsPackage.name}, paid once
                   </dt>
-                  <dd className="text-2xl font-semibold text-amber">
+                  <dd className="min-w-0 break-words text-right text-xl font-semibold text-amber sm:text-2xl">
                     {naira(savingsPackage.price)}
                   </dd>
                 </div>
@@ -439,7 +439,7 @@ export default function LoadCalculator() {
                   <dt className="text-sm text-white/70">
                     Rough payback from fuel savings
                   </dt>
-                  <dd className="text-2xl font-semibold">{paybackLabel(paybackYears)}</dd>
+                  <dd className="min-w-0 break-words text-right text-xl font-semibold sm:text-2xl">{paybackLabel(paybackYears)}</dd>
                 </div>
               </dl>
 
@@ -447,7 +447,7 @@ export default function LoadCalculator() {
                 href={whatsappUrl(savingsMessage)}
                 target="_blank"
                 rel="noreferrer"
-                className="mt-7 inline-flex w-full items-center justify-center gap-2 whitespace-nowrap bg-amber text-green text-sm sm:text-[15px] font-semibold px-4 sm:px-5 py-3.5 rounded-full hover:bg-amber-dark transition-colors"
+                className="mt-7 inline-flex w-full max-w-full items-center justify-center gap-2 text-center bg-amber text-green text-sm sm:text-[15px] font-semibold px-4 sm:px-5 py-3.5 rounded-full hover:bg-amber-dark transition-colors"
               >
                 <span className="sm:hidden">Chat on WhatsApp</span>
                 <span className="hidden sm:inline">

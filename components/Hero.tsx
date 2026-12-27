@@ -18,9 +18,9 @@ const marqueeItems = [
 
 export default function Hero() {
   return (
-    <section className="relative">
+    <section className="relative overflow-x-clip">
       <div className="mx-auto max-w-7xl px-6 lg:px-10 pt-16 lg:pt-24 pb-16 grid lg:grid-cols-2 gap-12 items-center">
-        <div>
+        <div className="min-w-0">
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-semibold text-green leading-[1.1] tracking-tight">
             Power that doesn&apos;t
             <span className="text-amber"> go out</span> on you.
@@ -48,7 +48,7 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="relative">
+        <div className="relative min-w-0">
           <div
             aria-hidden
             className="absolute -bottom-3 -right-3 sm:-bottom-4 sm:-right-4 lg:-bottom-5 lg:-right-5 inset-x-6 sm:inset-x-8 top-8 sm:top-10 rounded-3xl bg-green"
@@ -83,13 +83,13 @@ export default function Hero() {
       <div className="relative border-y border-green/10 bg-green/[0.03] py-4">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-8 gap-y-2.5 px-6 lg:px-10">
           {marqueeItems.map((item, i) => (
-            <div key={i} className="flex items-center gap-2 shrink-0">
+            <div key={i} className="flex max-w-full items-center gap-2">
               <HugeiconsIcon
                 icon={CheckmarkCircle02Icon}
                 size={16}
                 className="text-amber"
               />
-              <span className="text-sm font-medium text-green/70 whitespace-nowrap">
+              <span className="text-sm font-medium text-green/70">
                 {item}
               </span>
             </div>

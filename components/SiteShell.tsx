@@ -7,7 +7,7 @@ import { whatsappUrl } from "@/lib/site";
 
 export default function SiteShell({ children }: { children: ReactNode }) {
   return (
-    <main>
+    <main className="overflow-x-clip">
       <Header />
       {children}
       <Footer />

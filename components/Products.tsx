@@ -49,7 +49,7 @@ export default function Products() {
   };
 
   return (
-    <section className="bg-white">
+    <section className="overflow-x-clip bg-white">
       <div className="mx-auto max-w-7xl px-6 lg:px-10 py-20 lg:py-28">
         <div className="flex items-end justify-between gap-6 flex-wrap">
           <div className="max-w-2xl">
@@ -87,7 +87,7 @@ export default function Products() {
         {/* Horizontal swipe row */}
         <div
           ref={scrollerRef}
-          className="mt-14 flex gap-6 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-4 -mx-6 px-6 lg:mx-0 lg:px-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          className="mt-14 flex max-w-[100vw] gap-6 overflow-x-auto overscroll-x-contain snap-x snap-mandatory scroll-smooth pb-4 -mx-6 px-6 lg:mx-0 lg:px-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
           {products.map((product, i) => (
             <Reveal

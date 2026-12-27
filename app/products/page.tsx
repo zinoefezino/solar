@@ -37,7 +37,7 @@ const items = [
     title: "Installation",
     description:
       "Certified crews handle design, mounting, wiring, and handover from start to finish.",
-    image: "/install.jpg",
+    image: "/hero2.jpg",
     href: "/services/installation",
   },
 ];
@@ -49,7 +49,7 @@ export default function ProductsPage() {
         <div className="mx-auto max-w-7xl px-6 lg:px-10 py-14 lg:py-20">
           <span className="text-sm font-medium text-amber">Products</span>
           <h1 className="mt-3 text-3xl sm:text-4xl lg:text-5xl font-semibold text-white tracking-tight max-w-3xl">
-            Components that work as one system.
+            Solar panels, inverters and batteries that work as one system.
           </h1>
           <p className="mt-4 text-white/70 text-lg max-w-2xl">
             Panels, inverters, batteries, and professional installation sized

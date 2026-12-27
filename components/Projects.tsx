@@ -22,7 +22,7 @@ const projects = [
   {
     title: "Port Harcourt Clinic",
     location: "Rivers, Nigeria",
-    image: "/install.jpg",
+    image: "/hero2.jpg",
     size: "small",
   },
   {
@@ -46,7 +46,7 @@ export default function Projects() {
         <div className="max-w-2xl">
           <span className="text-sm font-medium text-amber-dark">Our Work</span>
           <h2 className="mt-3 text-3xl sm:text-4xl font-semibold text-green tracking-tight">
-            Recent installations.
+            Sample installations across Nigeria.
           </h2>
         </div>
 
@@ -86,6 +86,10 @@ export default function Projects() {
           ))}
         </div>
 
+        <p className="mt-6 text-sm text-green/55">
+          Sample projects shown for illustration. Your system is sized from
+          your own load and roof.
+        </p>
         <div className="mt-10 flex justify-center">
           <Link
             href="/projects"

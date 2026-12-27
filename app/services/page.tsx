@@ -19,7 +19,7 @@ const services = [
   {
     icon: ToolsIcon,
     title: "Installation",
-    body: "Design, permits, mounting, wiring, and commissioning handled by certified crews.",
+    body: "Load survey, mounting, wiring and commissioning handled by our Warri team.",
     href: "/services/installation",
   },
   {

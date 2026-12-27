@@ -30,8 +30,8 @@ const features = [
   },
   {
     icon: CheckmarkCircle02Icon,
-    title: "Permits included",
-    body: "We manage documentation and approvals so you are not chasing paperwork.",
+    title: "Roof survey included",
+    body: "We check zinc, tiled or concrete roofs for strength, shade and safe cable routes.",
   },
   {
     icon: ShieldEnergyIcon,
@@ -55,14 +55,14 @@ export default function InstallationPage() {
     <SiteShell>
       <PageBanner
         eyebrow="Installation"
-        title="Clean installs, start to finish."
+        title="Solar installation in Warri, start to finish."
         description="From survey to commissioning, our team delivers systems that look tidy and work hard."
-        image="/install.jpg"
+        image="/hero2.jpg"
         imageAlt="Solar installation team at work"
       />
       <DetailFeatures
         eyebrow="What to expect"
-        heading="A process built around your schedule."
+        heading="What happens during installation."
         intro="We coordinate materials, roof access, and electrical work so disruption stays low and results stay high."
         features={features}
       />

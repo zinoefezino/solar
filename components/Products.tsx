@@ -31,8 +31,8 @@ const products = [
   {
     title: "Installation",
     description:
-      "Certified installers handle design, permits, and setup start to finish.",
-    image: "/install.jpg",
+      "Our Warri team handles load survey, mounting, wiring and handover.",
+    image: "/hero2.jpg",
     href: "/services/installation",
   },
 ];
@@ -56,7 +56,7 @@ export default function Products() {
               What We Offer
             </span>
             <h2 className="mt-3 text-3xl sm:text-4xl font-semibold text-green tracking-tight">
-              Everything you need, in one system.
+              Panels, inverters, batteries and installation.
             </h2>
             <p className="mt-4 text-green/70 text-lg">
               From panels to power management, we design and install systems

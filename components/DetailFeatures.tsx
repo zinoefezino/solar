@@ -1,6 +1,6 @@
-import Link from "next/link";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { ArrowRight02Icon } from "@hugeicons/core-free-icons";
+import Link from "next/link";
 
 type Feature = {
   // Hugeicons icon object from @hugeicons/core-free-icons
@@ -23,7 +23,7 @@ export default function DetailFeatures({
   heading,
   intro,
   features,
-  ctaLabel = "Get a Free Quote",
+  ctaLabel = "Get a quote",
 }: DetailFeaturesProps) {
   return (
     <section className="bg-white">

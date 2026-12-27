@@ -1,11 +1,6 @@
 // components/Footer.tsx
 import Link from "next/link";
-import { HugeiconsIcon } from "@hugeicons/react";
-import {
-  InstagramIcon,
-  Facebook01Icon,
-  NewTwitterIcon,
-} from "@hugeicons/core-free-icons";
+import { PHONE_DISPLAY, PHONE_HREF } from "@/lib/site";
 
 const footerLinks = {
   Company: [
@@ -35,24 +30,13 @@ export default function Footer() {
               Solstice<span className="text-amber">Power</span>
             </span>
             <p className="mt-3 text-sm text-green/60 max-w-xs">
-              Solar and inverter systems designed for reliable, everyday power.
+              Solar and inverter systems in Warri, Delta State, designed for
+              reliable everyday power.
             </p>
-            <div className="mt-5 flex gap-4">
-              <HugeiconsIcon
-                icon={InstagramIcon}
-                size={20}
-                className="text-green/50 hover:text-green cursor-pointer transition-colors"
-              />
-              <HugeiconsIcon
-                icon={Facebook01Icon}
-                size={20}
-                className="text-green/50 hover:text-green cursor-pointer transition-colors"
-              />
-              <HugeiconsIcon
-                icon={NewTwitterIcon}
-                size={20}
-                className="text-green/50 hover:text-green cursor-pointer transition-colors"
-              />
+            <div className="mt-5 flex flex-col gap-2 text-sm">
+              <a href={PHONE_HREF} className="font-medium text-green hover:text-green-light">
+                {PHONE_DISPLAY}
+              </a>
             </div>
           </div>
 
@@ -79,20 +63,9 @@ export default function Footer() {
           <span className="text-sm text-green/50">
             © {new Date().getFullYear()} SolsticePower. All rights reserved.
           </span>
-          <div className="flex gap-6">
-            <Link
-              href="/privacy"
-              className="text-sm text-green/50 hover:text-green transition-colors"
-            >
-              Privacy Policy
-            </Link>
-            <Link
-              href="/terms"
-              className="text-sm text-green/50 hover:text-green transition-colors"
-            >
-              Terms of Service
-            </Link>
-          </div>
+          <span className="text-sm text-green/50">
+            Sample website. Prices and projects shown are examples.
+          </span>
         </div>
       </div>
     </footer>

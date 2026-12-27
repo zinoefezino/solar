@@ -5,9 +5,9 @@ import { useState } from "react";
 import { HugeiconsIcon } from "@hugeicons/react";
 import {
   Call02Icon,
-  Mail01Icon,
   Location01Icon,
 } from "@hugeicons/core-free-icons";
+import { PHONE_DISPLAY, PHONE_HREF, whatsappUrl } from "@/lib/site";
 
 type ContactProps = {
   hideIntro?: boolean;
@@ -15,6 +15,22 @@ type ContactProps = {
 
 export default function Contact({ hideIntro = false }: ContactProps) {
   const [submitted, setSubmitted] = useState(false);
+
+  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const data = new FormData(event.currentTarget);
+    const lines = [
+      "Hi, I saw the solar sample website and I want a quote.",
+      `Name: ${data.get("name") || ""}`,
+      `Phone: ${data.get("phone") || ""}`,
+      `Location: ${data.get("location") || ""}`,
+      `Email: ${data.get("email") || "Not provided"}`,
+      `Interested in: ${data.get("interest") || ""}`,
+      `Message: ${data.get("message") || ""}`,
+    ];
+    window.open(whatsappUrl(lines.join("\n")), "_blank", "noopener,noreferrer");
+    setSubmitted(true);
+  }
 
   return (
     <section id="contact" className="bg-white">
@@ -31,25 +47,17 @@ export default function Contact({ hideIntro = false }: ContactProps) {
             </h2>
             <p className="mt-4 text-green/70 text-lg max-w-md">
               {hideIntro
-                ? "Share a few details and we will follow up with sizing options and next steps."
-                : "Tell us a bit about your home or business and we will get back with a free, no obligation quote."}
+                ? "Share a few details and the form will open WhatsApp with your quote request ready to send."
+                : "Tell us about your home or business. The form opens WhatsApp with your details ready to send."}
             </p>
 
             <div className="mt-10 space-y-4">
-              <a href="tel:+2340000000000" className="flex items-center gap-3 group">
+              <a href={PHONE_HREF} className="flex items-center gap-3 group">
                 <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber/10">
                   <HugeiconsIcon icon={Call02Icon} size={18} className="text-amber-dark" />
                 </div>
                 <span className="text-green text-[15px] group-hover:text-green-light transition-colors">
-                  +234 000 000 0000
-                </span>
-              </a>
-              <a href="mailto:hello@solsticepower.com" className="flex items-center gap-3 group">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber/10">
-                  <HugeiconsIcon icon={Mail01Icon} size={18} className="text-amber-dark" />
-                </div>
-                <span className="text-green text-[15px] group-hover:text-green-light transition-colors">
-                  hello@solsticepower.com
+                  {PHONE_DISPLAY}
                 </span>
               </a>
               <div className="flex items-center gap-3">
@@ -63,23 +71,18 @@ export default function Contact({ hideIntro = false }: ContactProps) {
             </div>
           </div>
 
-          <div className="rounded-3rdl p-7 sm:p-8 lg:p-9 ring-1 ring-green/10">
+          <div className="rounded-3xl p-7 sm:p-8 lg:p-9 ring-1 ring-green/10">
             {submitted ? (
               <div className="h-full flex flex-col items-center justify-center text-center py-10">
                 <h3 className="text-xl font-semibold text-green">
-                  Thanks. We will be in touch shortly.
+                  WhatsApp should be open with your quote request.
                 </h3>
                 <p className="mt-2 text-sm text-green/60">
-                  A member of our team will reach out within one business day.
+                  Press send in WhatsApp and we will reply with sizing options and next steps.
                 </p>
               </div>
             ) : (
-              <form
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  setSubmitted(true);
-                }}
-                className="space-y-5">
+              <form onSubmit={handleSubmit} className="space-y-5">
                 <div className="grid sm:grid-cols-2 gap-5">
                   <div>
                     <label className="text-sm font-medium text-green">Name</label>
@@ -87,7 +90,7 @@ export default function Contact({ hideIntro = false }: ContactProps) {
                       required
                       type="text"
                       name="name"
-                      className="mt-1.5 w-full rounded-xl border border-green/15 px-4 py-3 text-green placeholder:text-green/30 focus:ostline-none focus:border-green/40"
+                      className="mt-1.5 w-full rounded-xl border border-green/15 px-4 py-3 text-green placeholder:text-green/30 focus:outline-none focus:border-green/40"
                       placeholder="Your name"
                     />
                   </div>
@@ -97,16 +100,26 @@ export default function Contact({ hideIntro = false }: ContactProps) {
                       required
                       type="tel"
                       name="phone"
-                      className="mt-1.5 w-full rounded-xl border border-green/15 px-4 py-3 text-green placeholder:text-green/30 focus:ostline-none focus:border-green/40"
+                      className="mt-1.5 w-full rounded-xl border border-green/15 px-4 py-3 text-green placeholder:text-green/30 focus:outline-none focus:border-green/40"
                       placeholder="+234"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="text-sm font-medium text-green">Email</label>
+                  <label className="text-sm font-medium text-green">Location</label>
                   <input
                     required
+                    type="text"
+                    name="location"
+                    className="mt-1.5 w-full rounded-xl border border-green/15 px-4 py-3 text-green placeholder:text-green/30 focus:outline-none focus:border-green/40"
+                    placeholder="Area and city, e.g. Effurun, Warri"
+                  />
+                </div>
+
+                <div>
+                  <label className="text-sm font-medium text-green">Email (optional)</label>
+                  <input
                     type="email"
                     name="email"
                     className="mt-1.5 w-full rounded-xl border border-green/15 px-4 py-3 text-green placeholder:text-green/30 focus:outline-none focus:border-green/40"
@@ -122,8 +135,9 @@ export default function Contact({ hideIntro = false }: ContactProps) {
                     name="interest"
                     className="mt-1.5 w-full rounded-xl border border-green/15 px-4 py-3 text-green focus:outline-none focus:border-green/40"
                   >
-                    <option>Residential system</option>
-                    <option>Commercial system</option>
+                    <option>1.5 kVA Home Starter</option>
+                    <option>3.5 kVA Home Plus</option>
+                    <option>7.5 kVA Business</option>
                     <option>Maintenance / repair</option>
                     <option>Not sure yet</option>
                   </select>
@@ -135,7 +149,7 @@ export default function Contact({ hideIntro = false }: ContactProps) {
                     rows={3}
                     name="message"
                     className="mt-1.5 w-full rounded-xl border border-green/15 px-4 py-3 text-green placeholder:text-green/30 focus:outline-none focus:border-green/40 resize-none"
-                    placeholder="Tell us about your space and energy needs"
+                    placeholder="Tell us what you want to power: AC, freezer, pump, lights..."
                   />
                 </div>
 
@@ -143,7 +157,7 @@ export default function Contact({ hideIntro = false }: ContactProps) {
                   type="submit"
                   className="w-full bg-green text-white font-medium py-3.5 rounded-full hover:bg-green-light transition-colors"
                 >
-                  Request a Free Quote
+                  Send quote request on WhatsApp
                 </button>
               </form>
             )}

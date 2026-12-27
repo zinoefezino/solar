@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import SiteShell from "@/components/SiteShell";
+import Reveal from "@/components/Reveal";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Location01Icon, ArrowRight02Icon } from "@hugeicons/core-free-icons";
 
@@ -105,17 +106,15 @@ export default function ProjectsPage() {
       <section className="bg-white">
         <div className="mx-auto max-w-7xl px-6 lg:px-10 py-16 lg:py-24">
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {projects.map((project) => (
-              <article
-                key={project.title}
-                className="group rounded-3xl overflow-hidden ring-1 ring-green/10 bg-cream/30"
-              >
+            {projects.map((project, i) => (
+              <Reveal key={project.title} delay={(i % 3) * 80} className="h-full">
+              <article className="card-hover group h-full rounded-3xl overflow-hidden ring-1 ring-green/10 bg-cream/30">
                 <div className="relative h-56 overflow-hidden">
                   <Image
                     src={project.image}
                     alt={project.title}
                     fill
-                    className="object-cover group-hover:scale-105 transition-transform duration-300"
+                    className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
                   />
                   <span className="absolute top-4 left-4 bg-white/95 text-green text-xs font-semibold px-3 py-1 rounded-full">
                     {project.type}
@@ -137,6 +136,7 @@ export default function ProjectsPage() {
                   </div>
                 </div>
               </article>
+              </Reveal>
             ))}
           </div>
 

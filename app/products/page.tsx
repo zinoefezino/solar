@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import SiteShell from "@/components/SiteShell";
+import Reveal from "@/components/Reveal";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { ArrowRight02Icon } from "@hugeicons/core-free-icons";
 
@@ -61,9 +62,9 @@ export default function ProductsPage() {
       <section className="bg-white">
         <div className="mx-auto max-w-7xl px-6 lg:px-10 py-16 lg:py-24">
           <div className="grid sm:grid-cols-2 gap-6 lg:gap-8">
-            {items.map((item) => (
+            {items.map((item, i) => (
+              <Reveal key={item.title} delay={i * 80}>
               <Link
-                key={item.title}
                 href={item.href}
                 className="group relative block h-80 sm:h-96 rounded-3xl overflow-hidden"
               >
@@ -71,7 +72,7 @@ export default function ProductsPage() {
                   src={item.image}
                   alt={item.title}
                   fill
-                  className="object-cover group-hover:scale-105 transition-transform duration-300"
+                  className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-green/90 via-green/25 to-transparent" />
                 <div className="absolute inset-x-0 bottom-0 p-6 lg:p-7">
@@ -89,6 +90,7 @@ export default function ProductsPage() {
                   </span>
                 </div>
               </Link>
+              </Reveal>
             ))}
           </div>
         </div>

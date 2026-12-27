@@ -23,7 +23,7 @@ export default function PageBanner({
           alt={imageAlt}
           fill
           priority
-          className="object-cover opacity-35"
+          className="object-cover opacity-35 image-settle"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-green via-green/85 to-green/60" />
       </div>

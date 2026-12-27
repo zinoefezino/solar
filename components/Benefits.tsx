@@ -5,6 +5,7 @@ import {
   Leaf01Icon,
   ShieldEnergyIcon,
 } from "@hugeicons/core-free-icons";
+import Reveal from "@/components/Reveal";
 
 const benefits = [
   {
@@ -44,9 +45,10 @@ export default function Benefits() {
           </h2>
         </div>
 
-        <div className="mt-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-10">
-          {benefits.map((benefit) => (
-            <div key={benefit.title}>
+        <div className="mt-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {benefits.map((benefit, i) => (
+            <Reveal key={benefit.title} delay={i * 80} className="h-full">
+            <div className="card-hover h-full rounded-3xl bg-white p-6 ring-1 ring-green/10">
               <div className="w-12 h-12 rounded-xl bg-amber/10 flex items-center justify-center">
                 <HugeiconsIcon
                   icon={benefit.icon}
@@ -61,6 +63,7 @@ export default function Benefits() {
                 {benefit.description}
               </p>
             </div>
+            </Reveal>
           ))}
         </div>
       </div>

@@ -5,6 +5,7 @@ import {
   ToolsIcon,
   ChartLineData02Icon,
 } from "@hugeicons/core-free-icons";
+import Reveal from "@/components/Reveal";
 
 const steps = [
   {
@@ -47,8 +48,8 @@ export default function HowItWorks() {
           {/* connecting line, desktop only */}
           <div className="hidden sm:block absolute top-6 left-[16.5%] right-[16.5%] h-px bg-green/15" />
 
-          {steps.map((step) => (
-            <div key={step.number} className="relative">
+          {steps.map((step, i) => (
+            <Reveal key={step.number} delay={i * 100} className="relative">
               <div className="w-12 h-12 rounded-full bg-green flex items-center justify-center relative z-10">
                 <HugeiconsIcon
                   icon={step.icon}
@@ -65,7 +66,7 @@ export default function HowItWorks() {
               <p className="mt-2 text-sm text-green/70 leading-relaxed">
                 {step.description}
               </p>
-            </div>
+            </Reveal>
           ))}
         </div>
       </div>

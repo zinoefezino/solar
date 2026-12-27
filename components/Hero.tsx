@@ -3,11 +3,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { CheckmarkCircle02Icon } from "@hugeicons/core-free-icons";
+import { SAMPLE_STATS } from "@/lib/site";
 
 const marqueeItems = [
   "10 year warranty",
   "Certified installers",
-  "24/7 monitoring",
+  "Support within 24 hrs",
   "Battery storage",
   "Warri based team",
   "Free site survey",
@@ -63,25 +64,25 @@ export default function Hero() {
               alt="Solar panels installed on a residential rooftop"
               fill
               priority
-              className="object-cover"
+              className="object-cover image-settle"
             />
           </div>
 
-          <div className="absolute -bottom-4 left-4 sm:left-6 z-10 rounded-2xl bg-white px-4 py-3 shadow-lg shadow-green/10 ring-1 ring-black/5">
-            <div className="text-xl sm:text-2xl font-semibold text-green leading-none">
-              1,200+
+          <div className="card-rise absolute -bottom-4 left-4 sm:left-6 z-10 rounded-2xl bg-white px-4 py-3 shadow-lg shadow-green/10 ring-1 ring-black/5">
+            <div className="font-display text-xl sm:text-2xl font-semibold text-green leading-none">
+              {SAMPLE_STATS[0].value}
             </div>
             <div className="mt-1 text-xs sm:text-sm text-green/60">
-              Systems installed
+              {SAMPLE_STATS[0].label} (sample)
             </div>
           </div>
         </div>
       </div>
 
-      {/* Marquee strip — continuous horizontal scroll, Buildcore-style */}
-      <div className="relative border-y border-green/10 bg-green/[0.03] py-4 overflow-hidden">
-        <div className="flex w-max animate-marquee gap-10">
-          {[...marqueeItems, ...marqueeItems].map((item, i) => (
+      {/* Trust strip — static, text stays still */}
+      <div className="relative border-y border-green/10 bg-green/[0.03] py-4">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-8 gap-y-2.5 px-6 lg:px-10">
+          {marqueeItems.map((item, i) => (
             <div key={i} className="flex items-center gap-2 shrink-0">
               <HugeiconsIcon
                 icon={CheckmarkCircle02Icon}

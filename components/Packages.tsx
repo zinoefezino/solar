@@ -7,6 +7,7 @@ import {
   ArrowRight02Icon,
 } from "@hugeicons/core-free-icons";
 import Link from "next/link";
+import Reveal from "@/components/Reveal";
 
 const packages = [
   {
@@ -73,10 +74,10 @@ export default function Packages() {
         </div>
 
         <div className="mt-14 grid md:grid-cols-3 gap-6">
-          {packages.map((pkg) => (
+          {packages.map((pkg, i) => (
+            <Reveal key={pkg.name} delay={i * 90} className="h-full">
             <div
-              key={pkg.name}
-              className={`relative flex flex-col rounded-3xl p-7 lg:p-8 ring-1 transition-shadow hover:shadow-lg ${
+              className={`card-hover relative flex h-full flex-col rounded-3xl p-7 lg:p-8 ring-1 ${
                 pkg.highlight
                   ? "bg-green text-white ring-green shadow-md"
                   : "bg-white text-green ring-green/10"
@@ -107,7 +108,7 @@ export default function Packages() {
                 {pkg.description}
               </p>
               <p
-                className={`mt-5 text-2xl font-semibold ${
+                className={`font-display mt-5 text-2xl font-semibold ${
                   pkg.highlight ? "text-amber" : "text-green"
                 }`}
               >
@@ -154,6 +155,7 @@ export default function Packages() {
                 <HugeiconsIcon icon={ArrowRight02Icon} size={18} />
               </Link>
             </div>
+            </Reveal>
           ))}
         </div>
       </div>

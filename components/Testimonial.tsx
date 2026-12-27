@@ -1,6 +1,7 @@
 // components/Testimonial.tsx
 import { HugeiconsIcon } from "@hugeicons/react";
 import { QuoteUpIcon, StarIcon } from "@hugeicons/core-free-icons";
+import Reveal from "@/components/Reveal";
 
 const testimonials = [
   {
@@ -71,7 +72,8 @@ export default function Testimonials() {
 
         <div className="mt-14 grid lg:grid-cols-5 gap-6">
           {/* Featured large card */}
-          <div className="lg:col-span-3 rounded-3xl bg-green p-8 sm:p-10 flex flex-col justify-between">
+          <Reveal className="lg:col-span-3 h-full">
+          <div className="card-hover h-full rounded-3xl bg-green p-8 sm:p-10 flex flex-col justify-between">
             <div>
               <HugeiconsIcon
                 icon={QuoteUpIcon}
@@ -92,14 +94,13 @@ export default function Testimonials() {
               </div>
             </div>
           </div>
+          </Reveal>
 
           {/* Two stacked smaller cards */}
           <div className="lg:col-span-2 flex flex-col gap-6">
-            {rest.map((t) => (
-              <div
-                key={t.name}
-                className="flex-1 rounded-3xl bg-white p-6 sm:p-7 ring-1 ring-green/10 flex flex-col justify-between"
-              >
+            {rest.map((t, i) => (
+              <Reveal key={t.name} delay={90 + i * 90} className="flex-1">
+              <div className="card-hover h-full rounded-3xl bg-white p-6 sm:p-7 ring-1 ring-green/10 flex flex-col justify-between">
                 <div>
                   <Stars />
                   <p className="mt-4 text-green/80 leading-relaxed">
@@ -118,6 +119,7 @@ export default function Testimonials() {
                   </div>
                 </div>
               </div>
+              </Reveal>
             ))}
           </div>
         </div>

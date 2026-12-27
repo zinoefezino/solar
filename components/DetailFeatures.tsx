@@ -1,6 +1,7 @@
 import { HugeiconsIcon } from "@hugeicons/react";
 import { ArrowRight02Icon } from "@hugeicons/core-free-icons";
 import Link from "next/link";
+import Reveal from "@/components/Reveal";
 
 type Feature = {
   // Hugeicons icon object from @hugeicons/core-free-icons
@@ -37,11 +38,9 @@ export default function DetailFeatures({
         </div>
 
         <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {features.map((feature) => (
-            <div
-              key={feature.title}
-              className="rounded-3xl ring-1 ring-green/10 bg-cream/60 p-6"
-            >
+          {features.map((feature, i) => (
+            <Reveal key={feature.title} delay={i * 80} className="h-full">
+            <div className="card-hover h-full rounded-3xl ring-1 ring-green/10 bg-cream/60 p-6">
               <div className="w-12 h-12 rounded-xl bg-amber/10 flex items-center justify-center">
                 <HugeiconsIcon
                   icon={feature.icon}
@@ -56,6 +55,7 @@ export default function DetailFeatures({
                 {feature.body}
               </p>
             </div>
+            </Reveal>
           ))}
         </div>
 

@@ -8,6 +8,7 @@ import {
   Location01Icon,
 } from "@hugeicons/core-free-icons";
 import { PHONE_DISPLAY, PHONE_HREF, whatsappUrl } from "@/lib/site";
+import Reveal from "@/components/Reveal";
 
 type ContactProps = {
   hideIntro?: boolean;
@@ -71,7 +72,8 @@ export default function Contact({ hideIntro = false }: ContactProps) {
             </div>
           </div>
 
-          <div className="rounded-3xl p-7 sm:p-8 lg:p-9 ring-1 ring-green/10">
+          <Reveal>
+          <div className="rounded-3xl p-7 sm:p-8 lg:p-9 ring-1 ring-green/10 bg-white shadow-sm">
             {submitted ? (
               <div className="h-full flex flex-col items-center justify-center text-center py-10">
                 <h3 className="text-xl font-semibold text-green">
@@ -162,6 +164,7 @@ export default function Contact({ hideIntro = false }: ContactProps) {
               </form>
             )}
           </div>
+          </Reveal>
         </div>
       </div>
     </section>

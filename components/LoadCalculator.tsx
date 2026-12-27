@@ -183,7 +183,7 @@ export default function LoadCalculator() {
                 return (
                   <li
                     key={appliance.id}
-                    className={`rounded-3xl bg-white p-5 ring-1 transition-shadow ${
+                    className={`card-hover rounded-3xl bg-white p-5 ring-1 ${
                       active ? "ring-amber shadow-md" : "ring-green/10"
                     }`}
                   >
@@ -261,7 +261,7 @@ export default function LoadCalculator() {
             {/* Result */}
             <div className="rounded-3xl bg-green text-white p-7 lg:p-8 lg:sticky lg:top-28">
               <p className="text-sm font-medium text-amber">Your estimated load</p>
-              <p className="mt-2 text-4xl font-semibold tracking-tight">
+              <p className="font-display mt-2 text-4xl font-semibold tracking-tight">
                 {totalWatts.toLocaleString("en-NG")}W
               </p>
               <p className="mt-2 text-sm text-white/70 leading-relaxed">
@@ -297,10 +297,13 @@ export default function LoadCalculator() {
                 href={whatsappUrl(quoteMessage)}
                 target="_blank"
                 rel="noreferrer"
-                className="mt-6 inline-flex w-full items-center justify-center gap-2 bg-amber text-green text-[15px] font-semibold px-5 py-3.5 rounded-full hover:bg-amber-dark transition-colors"
+                className="mt-6 inline-flex w-full items-center justify-center gap-2 whitespace-nowrap bg-amber text-green text-sm sm:text-[15px] font-semibold px-4 sm:px-5 py-3.5 rounded-full hover:bg-amber-dark transition-colors"
               >
-                Send this load for a WhatsApp quote
-                <HugeiconsIcon icon={ArrowRight02Icon} size={18} />
+                <span className="sm:hidden">Get my quote</span>
+                <span className="hidden sm:inline">
+                  Send this load for a WhatsApp quote
+                </span>
+                <HugeiconsIcon icon={ArrowRight02Icon} size={18} className="shrink-0" />
               </a>
               <p className="mt-4 text-xs text-white/55 leading-relaxed">
                 Sample estimate. Wattages are typical running loads; fridges,
@@ -337,7 +340,7 @@ export default function LoadCalculator() {
                 <HugeiconsIcon icon={Fuel01Icon} size={18} className="text-amber-dark" />
                 Monthly fuel spend
               </label>
-              <p className="mt-3 text-4xl font-semibold text-green tracking-tight">
+              <p className="font-display mt-3 text-4xl font-semibold text-green tracking-tight">
                 {naira(monthlyFuel)}
                 <span className="text-base font-medium text-green/60"> / month</span>
               </p>
@@ -444,10 +447,13 @@ export default function LoadCalculator() {
                 href={whatsappUrl(savingsMessage)}
                 target="_blank"
                 rel="noreferrer"
-                className="mt-7 inline-flex w-full items-center justify-center gap-2 bg-amber text-green text-[15px] font-semibold px-5 py-3.5 rounded-full hover:bg-amber-dark transition-colors"
+                className="mt-7 inline-flex w-full items-center justify-center gap-2 whitespace-nowrap bg-amber text-green text-sm sm:text-[15px] font-semibold px-4 sm:px-5 py-3.5 rounded-full hover:bg-amber-dark transition-colors"
               >
-                Talk through my numbers on WhatsApp
-                <HugeiconsIcon icon={ArrowRight02Icon} size={18} />
+                <span className="sm:hidden">Chat on WhatsApp</span>
+                <span className="hidden sm:inline">
+                  Talk through my numbers on WhatsApp
+                </span>
+                <HugeiconsIcon icon={ArrowRight02Icon} size={18} className="shrink-0" />
               </a>
               <p className="mt-4 text-xs text-white/55 leading-relaxed">
                 Sample estimate, not a promise. It assumes solar replaces

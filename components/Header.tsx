@@ -9,7 +9,7 @@ import {
   Call02Icon,
   ArrowRight01Icon,
 } from "@hugeicons/core-free-icons";
-import { PHONE_DISPLAY, PHONE_HREF, whatsappUrl } from "@/lib/site";
+import { PHONE_DISPLAY, PHONE_HREF } from "@/lib/site";
 
 const navLinks = [
   { label: "Home", href: "/" },
@@ -62,14 +62,12 @@ export default function Header() {
               />
               <span className="text-[15px] font-medium">{PHONE_DISPLAY}</span>
             </a>
-            <a
-              href={whatsappUrl()}
-              target="_blank"
-              rel="noreferrer"
+            <Link
+              href="/contact"
               className="bg-green text-white text-[15px] font-medium px-5 py-2.5 rounded-full hover:bg-green-light transition-colors"
             >
-              WhatsApp quote
-            </a>
+              Get a quote
+            </Link>
           </div>
 
           <button
@@ -138,15 +136,13 @@ export default function Header() {
             <HugeiconsIcon icon={Call02Icon} size={20} className="text-amber" />
             {PHONE_DISPLAY}
           </a>
-          <a
-            href={whatsappUrl()}
-            target="_blank"
-            rel="noreferrer"
+          <Link
+            href="/contact"
             onClick={() => setMenuOpen(false)}
             className="bg-green text-white text-center text-[15px] font-medium px-5 py-3.5 rounded-full"
           >
-            WhatsApp quote
-          </a>
+            Get a quote
+          </Link>
         </div>
       </div>
     </header>

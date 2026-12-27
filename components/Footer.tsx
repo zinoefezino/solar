@@ -1,6 +1,6 @@
 // components/Footer.tsx
 import Link from "next/link";
-import { PHONE_DISPLAY, PHONE_HREF, whatsappUrl } from "@/lib/site";
+import { PHONE_DISPLAY, PHONE_HREF } from "@/lib/site";
 
 const footerLinks = {
   Company: [
@@ -36,14 +36,6 @@ export default function Footer() {
             <div className="mt-5 flex flex-col gap-2 text-sm">
               <a href={PHONE_HREF} className="font-medium text-green hover:text-green-light">
                 {PHONE_DISPLAY}
-              </a>
-              <a
-                href={whatsappUrl()}
-                target="_blank"
-                rel="noreferrer"
-                className="font-medium text-amber-dark hover:underline"
-              >
-                Chat on WhatsApp
               </a>
             </div>
           </div>

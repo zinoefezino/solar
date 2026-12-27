@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import SiteShell from "@/components/SiteShell";
+import Reveal from "@/components/Reveal";
 import { HugeiconsIcon } from "@hugeicons/react";
 import {
   ToolsIcon,
@@ -55,11 +56,11 @@ export default function ServicesPage() {
       <section className="bg-white">
         <div className="mx-auto max-w-7xl px-6 lg:px-10 py-16 lg:py-24">
           <div className="grid md:grid-cols-3 gap-6">
-            {services.map((service) => (
+            {services.map((service, i) => (
+              <Reveal key={service.title} delay={i * 80} className="h-full">
               <Link
-                key={service.title}
                 href={service.href}
-                className="group rounded-3xl ring-1 ring-green/10 bg-cream/50 p-7 hover:shadow-lg hover:ring-green/20 transition-all"
+                className="card-hover group block h-full rounded-3xl ring-1 ring-green/10 bg-cream/50 p-7 hover:ring-green/20"
               >
                 <div className="w-12 h-12 rounded-xl bg-amber/10 flex items-center justify-center">
                   <HugeiconsIcon
@@ -83,6 +84,7 @@ export default function ServicesPage() {
                   />
                 </span>
               </Link>
+              </Reveal>
             ))}
           </div>
         </div>

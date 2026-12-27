@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { ArrowRight02Icon, Location01Icon } from "@hugeicons/core-free-icons";
+import Reveal from "@/components/Reveal";
 
 const projects = [
   {
@@ -51,20 +52,22 @@ export default function Projects() {
         </div>
 
         <div className="mt-14 grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6">
-          {projects.map((project) => (
-            <div
+          {projects.map((project, i) => (
+            <Reveal
               key={project.title}
-              className={`group relative rounded-2xl overflow-hidden ${
+              delay={i * 70}
+              className={
                 project.size === "large"
                   ? "col-span-2 row-span-2 h-72 lg:h-[420px]"
                   : "h-40 lg:h-[200px]"
-              }`}
+              }
             >
+            <div className="group relative h-full rounded-2xl overflow-hidden">
               <Image
                 src={project.image}
                 alt={project.title}
                 fill
-                className="object-cover group-hover:scale-105 transition-transform duration-300"
+                className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-green/85 via-green/0 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
               <div className="absolute inset-x-0 bottom-0 p-4 lg:p-5 opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-300">
@@ -83,6 +86,7 @@ export default function Projects() {
                 </div>
               </div>
             </div>
+            </Reveal>
           ))}
         </div>
 

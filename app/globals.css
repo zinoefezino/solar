@@ -7,24 +7,127 @@
   --color-amber-dark: #d98c1a;
   --color-cream: #f7f4ef;
 
-  --font-sans: var(--font-bricolage), sans-serif;
+  /* Space Grotesk for headings, Inter for body copy. */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), var(--font-inter), ui-sans-serif,
+    system-ui, sans-serif;
 }
 
 body {
   @apply bg-white text-green font-sans;
 }
 
-@keyframes marquee {
+/* Headings everywhere use Space Grotesk; body text stays Inter. */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-display);
+}
+
+/*
+ * Motion: cards, images, containers and buttons only.
+ * Headings and body text are never animated on their own.
+ */
+
+/* Scroll reveal for cards / image tiles / panels (see components/Reveal.tsx). */
+.reveal {
+  opacity: 0;
+  transform: translateY(26px) scale(0.985);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Hero / banner photography settles in with a slow scale; text stays still. */
+@keyframes image-settle {
   from {
-    transform: translateX(0);
+    transform: scale(1.08);
   }
   to {
-    transform: translateX(-50%);
+    transform: scale(1);
   }
 }
-.animate-marquee {
-  animation: marquee 25s linear infinite;
+.image-settle {
+  animation: image-settle 1.6s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
-.animate-marquee:hover {
-  animation-play-state: paused;
+
+/* Small floating card over the hero image. */
+@keyframes card-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.card-rise {
+  animation: card-rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.35s both;
+}
+
+/* Card hover lift (applied to the card, inside the reveal wrapper). */
+.card-hover {
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s ease;
+}
+@media (hover: hover) {
+  .card-hover:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 18px 36px -18px rgb(27 67 50 / 0.35);
+  }
+
+  /* Pill buttons / CTAs lift slightly on hover, press down on click. */
+  a[class*="rounded-full"],
+  button[class*="rounded-full"] {
+    transition:
+      transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.25s ease,
+      background-color 0.25s ease,
+      border-color 0.25s ease,
+      color 0.25s ease;
+  }
+  a[class*="rounded-full"]:hover,
+  button[class*="rounded-full"]:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px -12px rgb(27 67 50 / 0.45);
+  }
+  a[class*="rounded-full"]:active,
+  button[class*="rounded-full"]:active {
+    transform: translateY(0) scale(0.98);
+    box-shadow: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .image-settle,
+  .card-rise {
+    animation: none;
+  }
+  .card-hover,
+  a[class*="rounded-full"],
+  button[class*="rounded-full"] {
+    transition: none;
+  }
+  .card-hover:hover,
+  a[class*="rounded-full"]:hover,
+  button[class*="rounded-full"]:hover,
+  a[class*="rounded-full"]:active,
+  button[class*="rounded-full"]:active {
+    transform: none;
+    box-shadow: none;
+  }
 }

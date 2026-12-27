@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import SiteShell from "@/components/SiteShell";
+import Reveal from "@/components/Reveal";
+import { SAMPLE_STATS, SAMPLE_STATS_NOTE } from "@/lib/site";
 import { HugeiconsIcon } from "@hugeicons/react";
 import {
   Award01Icon,
@@ -14,15 +16,8 @@ import {
 export const metadata: Metadata = {
   title: "About | SolsticePower",
   description:
-    "Learn about SolsticePower, our mission, values, and years delivering solar and inverter systems across Nigeria.",
+    "Learn about SolsticePower, our mission and values, and how we deliver solar and inverter systems across Delta State.",
 };
-
-const stats = [
-  { label: "Years in the field", value: "8+" },
-  { label: "Systems installed", value: "1,200+" },
-  { label: "Cities served", value: "25+" },
-  { label: "Warranty support", value: "10 year" },
-];
 
 const values = [
   {
@@ -66,16 +61,20 @@ export default function AboutPage() {
       <section className="bg-cream">
         <div className="mx-auto max-w-7xl px-6 lg:px-10 py-16 lg:py-20">
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {stats.map((stat) => (
-              <div
-                key={stat.label}
-                className="rounded-3xl bg-white ring-1 ring-green/10 p-6 text-center"
-              >
-                <p className="text-3xl font-semibold text-green">{stat.value}</p>
-                <p className="mt-2 text-sm text-green/65">{stat.label}</p>
-              </div>
+            {SAMPLE_STATS.map((stat, i) => (
+              <Reveal key={stat.label} delay={i * 80} className="h-full">
+                <div className="card-hover h-full rounded-3xl bg-white ring-1 ring-green/10 p-6 text-center">
+                  <p className="font-display text-3xl font-semibold text-green">
+                    {stat.value}
+                  </p>
+                  <p className="mt-2 text-sm text-green/65">{stat.label}</p>
+                </div>
+              </Reveal>
             ))}
           </div>
+          <p className="mt-5 text-center text-xs text-green/45">
+            {SAMPLE_STATS_NOTE}
+          </p>
         </div>
       </section>
 
@@ -108,11 +107,9 @@ export default function AboutPage() {
             </div>
 
             <div className="grid sm:grid-cols-2 gap-5">
-              {values.map((value) => (
-                <div
-                  key={value.title}
-                  className="rounded-3xl ring-1 ring-green/10 p-5 bg-cream/40"
-                >
+              {values.map((value, i) => (
+                <Reveal key={value.title} delay={i * 80} className="h-full">
+                <div className="card-hover h-full rounded-3xl ring-1 ring-green/10 p-5 bg-cream/40">
                   <HugeiconsIcon
                     icon={value.icon}
                     size={22}
@@ -125,6 +122,7 @@ export default function AboutPage() {
                     {value.body}
                   </p>
                 </div>
+                </Reveal>
               ))}
             </div>
           </div>

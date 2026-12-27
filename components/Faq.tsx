@@ -9,6 +9,7 @@ import {
   CustomerSupportIcon,
 } from "@hugeicons/core-free-icons";
 import Link from "next/link";
+import Reveal from "@/components/Reveal";
 
 const faqs = [
   {
@@ -72,7 +73,8 @@ export default function FAQ() {
               timelines.
             </p>
 
-            <div className="mt-8 rounded-2xl bg-cream p-6 flex items-start gap-4">
+            <Reveal className="mt-8">
+            <div className="card-hover rounded-2xl bg-cream p-6 flex items-start gap-4">
               <div className="h-11 w-11 rounded-xl bg-amber/15 flex items-center justify-center shrink-0">
                 <HugeiconsIcon
                   icon={CustomerSupportIcon}
@@ -92,6 +94,7 @@ export default function FAQ() {
                 </Link>
               </div>
             </div>
+            </Reveal>
           </div>
 
           {/* Right accordion */}

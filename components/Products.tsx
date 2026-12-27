@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { ArrowRight02Icon, ArrowLeft02Icon } from "@hugeicons/core-free-icons";
+import Reveal from "@/components/Reveal";
 
 const products = [
   {
@@ -88,17 +89,21 @@ export default function Products() {
           ref={scrollerRef}
           className="mt-14 flex gap-6 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-4 -mx-6 px-6 lg:mx-0 lg:px-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
-          {products.map((product) => (
-            <Link
+          {products.map((product, i) => (
+            <Reveal
               key={product.title}
+              delay={i * 80}
+              className="w-[78%] sm:w-[46%] lg:w-[27%] shrink-0 snap-start"
+            >
+            <Link
               href={product.href}
-              className="group relative block h-96 w-[78%] sm:w-[46%] lg:w-[27%] shrink-0 snap-start rounded-2xl overflow-hidden"
+              className="group relative block h-96 rounded-2xl overflow-hidden"
             >
               <Image
                 src={product.image}
                 alt={product.title}
                 fill
-                className="object-cover group-hover:scale-105 transition-transform duration-300"
+                className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-linear-to-t from-green/90 via-green/20 to-transparent" />
 
@@ -119,6 +124,7 @@ export default function Products() {
                 </span>
               </div>
             </Link>
+            </Reveal>
           ))}
         </div>
       </div>

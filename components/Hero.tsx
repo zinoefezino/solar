@@ -6,7 +6,7 @@ import {
   ArrowRight02Icon,
   CheckmarkCircle02Icon,
 } from "@hugeicons/core-free-icons";
-import { SAMPLE_STATS } from "@/lib/site";
+import { STATS } from "@/lib/site";
 
 const marqueeItems = [
   "Certified installers",
@@ -30,7 +30,7 @@ export default function Hero() {
 
           <p className="mt-6 text-lg text-green/70 max-w-md">
             Solar and inverter systems for Warri homes and businesses, with
-            sample packages from ₦1,850,000 and backup for lights, fans,
+            packages from ₦1,850,000 and backup for lights, fans,
             fridges and AC.
           </p>
 
@@ -82,10 +82,10 @@ export default function Hero() {
 
           <div className="card-rise absolute -bottom-4 left-4 sm:left-6 z-10 rounded-2xl bg-white px-4 py-3 shadow-lg shadow-green/10 ring-1 ring-black/5">
             <div className="font-display text-xl sm:text-2xl font-semibold text-green leading-none">
-              {SAMPLE_STATS[0].value}
+              {STATS[0].value}
             </div>
             <div className="mt-1 text-xs sm:text-sm text-green/60">
-              {SAMPLE_STATS[0].label} (sample)
+              {STATS[0].label}
             </div>
           </div>
         </div>

@@ -46,7 +46,7 @@ export default function Projects() {
       <div className="mx-auto max-w-7xl px-6 lg:px-10 py-20 lg:py-28">
         <div className="max-w-2xl">
           <h2 className="text-3xl sm:text-4xl font-semibold text-green tracking-tight">
-            Sample installations across Nigeria.
+            Installations across Nigeria.
           </h2>
         </div>
 
@@ -90,8 +90,8 @@ export default function Projects() {
         </div>
 
         <p className="mt-6 text-sm text-green/55">
-          Sample projects shown for illustration. Your system is sized from
-          your own load and roof.
+          Your system is sized from your own load and roof, so every
+          installation is planned around the building it powers.
         </p>
         <div className="mt-10 flex justify-center">
           <Link

@@ -88,9 +88,12 @@ export default function Footer() {
             © {new Date().getFullYear()} SolsticePower. All rights
             reserved.
           </span>
-          <span className="text-sm text-green/50">
-            Sample website. Prices and projects shown are examples.
-          </span>
+          <a
+            href="https://www.zeewebstudio.com/"
+            className="text-sm text-green/50 hover:text-green transition-colors"
+          >
+            Website by Zee Web Studio
+          </a>
         </div>
       </div>
 

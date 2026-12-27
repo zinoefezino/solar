@@ -5,7 +5,6 @@ import { useState } from "react";
 import { HugeiconsIcon } from "@hugeicons/react";
 import {
   Call02Icon,
-  Message01Icon,
   Location01Icon,
 } from "@hugeicons/core-free-icons";
 import { PHONE_DISPLAY, PHONE_HREF, whatsappUrl } from "@/lib/site";
@@ -59,19 +58,6 @@ export default function Contact({ hideIntro = false }: ContactProps) {
                 </div>
                 <span className="text-green text-[15px] group-hover:text-green-light transition-colors">
                   {PHONE_DISPLAY}
-                </span>
-              </a>
-              <a
-                href={whatsappUrl()}
-                target="_blank"
-                rel="noreferrer"
-                className="flex items-center gap-3 group"
-              >
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber/10">
-                  <HugeiconsIcon icon={Message01Icon} size={18} className="text-amber-dark" />
-                </div>
-                <span className="text-green text-[15px] group-hover:text-green-light transition-colors">
-                  Chat on WhatsApp
                 </span>
               </a>
               <div className="flex items-center gap-3">

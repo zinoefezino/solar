@@ -6,7 +6,7 @@ import {
   Tick02Icon,
   ArrowRight02Icon,
 } from "@hugeicons/core-free-icons";
-import { whatsappUrl } from "@/lib/site";
+import Link from "next/link";
 
 const packages = [
   {
@@ -46,7 +46,7 @@ const packages = [
       "For shops, offices and clinics that cannot afford downtime during opening hours.",
     price: "From ₦7,500,000",
     highlight: false,
-    powers: "Powers: lights, fans, fridges/freezers, POS, computers, pump and 2–3 ACs",
+    powers: "Powers: lights, fans, fridges/freezers, POS, computers, pump and 2 to 3 ACs",
     includes: [
       "7.5 kVA hybrid inverter",
       "15 kWh lithium battery",
@@ -142,21 +142,17 @@ export default function Packages() {
                   </li>
                 ))}
               </ul>
-              <a
-                href={whatsappUrl(
-                  `Hi, I saw the solar sample website. I want a quote for the ${pkg.name} package (${pkg.price}).`,
-                )}
-                target="_blank"
-                rel="noreferrer"
+              <Link
+                href="/#contact"
                 className={`mt-8 inline-flex items-center justify-center gap-2 text-[15px] font-medium px-5 py-3 rounded-full transition-colors ${
                   pkg.highlight
                     ? "bg-amber text-green hover:bg-amber-dark"
                     : "bg-green text-white hover:bg-green-light"
                 }`}
               >
-                Quote this package on WhatsApp
+                Request this package
                 <HugeiconsIcon icon={ArrowRight02Icon} size={18} />
-              </a>
+              </Link>
             </div>
           ))}
         </div>

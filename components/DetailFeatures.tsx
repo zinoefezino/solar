@@ -1,6 +1,6 @@
 import { HugeiconsIcon } from "@hugeicons/react";
 import { ArrowRight02Icon } from "@hugeicons/core-free-icons";
-import { whatsappUrl } from "@/lib/site";
+import Link from "next/link";
 
 type Feature = {
   // Hugeicons icon object from @hugeicons/core-free-icons
@@ -23,7 +23,7 @@ export default function DetailFeatures({
   heading,
   intro,
   features,
-  ctaLabel = "Get a WhatsApp quote",
+  ctaLabel = "Get a quote",
 }: DetailFeaturesProps) {
   return (
     <section className="bg-white">
@@ -60,15 +60,13 @@ export default function DetailFeatures({
         </div>
 
         <div className="mt-12 flex flex-wrap gap-4">
-          <a
-            href={whatsappUrl()}
-            target="_blank"
-            rel="noreferrer"
+          <Link
+            href="/contact"
             className="inline-flex items-center gap-2 bg-green text-white text-[15px] font-medium px-6 py-3.5 rounded-full hover:bg-green-light transition-colors"
           >
             {ctaLabel}
             <HugeiconsIcon icon={ArrowRight02Icon} size={18} className="text-amber" />
-          </a>
+          </Link>
         </div>
       </div>
     </section>

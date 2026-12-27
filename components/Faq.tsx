@@ -8,13 +8,13 @@ import {
   Remove01Icon,
   CustomerSupportIcon,
 } from "@hugeicons/core-free-icons";
-import { whatsappUrl } from "@/lib/site";
+import Link from "next/link";
 
 const faqs = [
   {
     question: "Will solar work during rainy season?",
     answer:
-      "Yes. Panels still generate on cloudy days, just less than in full sun. We size the battery for your night load and can add panels if your roof has space, so rainy-season days do not leave you stranded.",
+      "Yes. Panels still generate on cloudy days, just less than in full sun. We size the battery for your night load and can add panels if your roof has space, so rainy season days do not leave you stranded.",
   },
   {
     question: "Can you install on a zinc roof?",
@@ -84,14 +84,12 @@ export default function FAQ() {
                 <div className="font-semibold text-green">
                   Still have questions?
                 </div>
-                <a
-                  href={whatsappUrl()}
-                  target="_blank"
-                  rel="noreferrer"
+                <Link
+                  href="/#contact"
                   className="mt-1 inline-block text-sm font-medium text-amber-dark hover:underline"
                 >
-                  Ask on WhatsApp →
-                </a>
+                  Ask for a quote →
+                </Link>
               </div>
             </div>
           </div>

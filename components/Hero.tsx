@@ -3,7 +3,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { CheckmarkCircle02Icon } from "@hugeicons/core-free-icons";
-import { whatsappUrl } from "@/lib/site";
 
 const marqueeItems = [
   "10 year warranty",
@@ -33,14 +32,12 @@ export default function Hero() {
           </p>
 
           <div className="mt-9 flex flex-wrap items-center gap-4">
-            <a
-              href={whatsappUrl()}
-              target="_blank"
-              rel="noreferrer"
+            <Link
+              href="/#contact"
               className="bg-green text-white text-[15px] font-medium px-7 py-3.5 rounded-full hover:bg-green-light transition-colors"
             >
-              Get a WhatsApp quote
-            </a>
+              Get a quote
+            </Link>
             <Link
               href="/#packages"
               className="text-green text-[15px] font-medium px-7 py-3.5 rounded-full border border-green/15 hover:border-green/30 transition-colors"

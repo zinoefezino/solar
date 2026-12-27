@@ -30,7 +30,7 @@ const benefits = [
     icon: ShieldEnergyIcon,
     title: "Long Term Reliability",
     description:
-      "Certified components and a 10 year warranty mean fewer surprises down the line.",
+      "Certified components and careful installation mean fewer surprises down the line.",
   },
 ];
 

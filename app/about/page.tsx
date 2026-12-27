@@ -60,7 +60,7 @@ export default function AboutPage() {
 
       <section className="bg-cream">
         <div className="mx-auto max-w-7xl px-6 lg:px-10 py-16 lg:py-20">
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {SAMPLE_STATS.map((stat, i) => (
               <Reveal key={stat.label} delay={i * 80} className="h-full">
                 <div className="card-hover h-full rounded-3xl bg-white ring-1 ring-green/10 p-6 text-center">

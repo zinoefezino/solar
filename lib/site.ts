@@ -13,7 +13,6 @@ export function whatsappUrl(message = "Hi, I saw the solar sample website and I 
  */
 export const SAMPLE_STATS = [
   { value: "120+", label: "Installations across Delta State" },
-  { value: "10-year", label: "Warranty cover" },
   { value: "Free", label: "Site survey in Warri" },
   { value: "24 hrs", label: "Support response time" },
 ] as const;

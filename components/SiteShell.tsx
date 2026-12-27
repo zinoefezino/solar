@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import Header from "@/components/Header";
+import SampleBar from "@/components/SampleBar";
 import Footer from "@/components/Footer";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { WhatsappIcon } from "@hugeicons/core-free-icons";
@@ -8,6 +9,7 @@ import { whatsappUrl } from "@/lib/site";
 export default function SiteShell({ children }: { children: ReactNode }) {
   return (
     <main className="overflow-x-clip">
+      <SampleBar />
       <Header />
       {children}
       <Footer />

@@ -14,7 +14,7 @@ import {
 export const metadata: Metadata = {
   title: "Solar Panels | SolsticePower",
   description:
-    "High efficiency solar panels for Nigerian homes and businesses, backed by a 10 year warranty.",
+    "High efficiency solar panels for Nigerian homes and businesses.",
 };
 
 const features = [
@@ -25,8 +25,8 @@ const features = [
   },
   {
     icon: ShieldEnergyIcon,
-    title: "10 year warranty",
-    body: "Panels come with long term coverage so your investment stays protected for years.",
+    title: "Built to last",
+    body: "Durable modules made to keep producing reliably through years of sun and rain.",
   },
   {
     icon: Leaf01Icon,

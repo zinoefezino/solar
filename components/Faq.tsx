@@ -45,7 +45,7 @@ const faqs = [
   {
     question: "How long do the batteries last?",
     answer:
-      "The lithium batteries in these sample packages are built for years of daily charging and discharging, with warranty support explained in your quote. Battery life depends on how deeply you discharge it every night.",
+      "The lithium batteries in these sample packages are built for years of daily charging and discharging. Battery life depends on how deeply you discharge it every night.",
   },
   {
     question: "Can I monitor my system from my phone?",

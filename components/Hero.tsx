@@ -6,7 +6,6 @@ import { CheckmarkCircle02Icon } from "@hugeicons/core-free-icons";
 import { SAMPLE_STATS } from "@/lib/site";
 
 const marqueeItems = [
-  "10 year warranty",
   "Certified installers",
   "Support within 24 hrs",
   "Battery storage",

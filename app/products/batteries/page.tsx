@@ -21,7 +21,7 @@ const features = [
   {
     icon: BatteriesEnergyIcon,
     title: "Long cycle life",
-    body: "Rated for years of daily charge and discharge with a 10 year warranty path.",
+    body: "Rated for years of daily charge and discharge, night after night.",
   },
   {
     icon: FlashIcon,

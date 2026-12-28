@@ -148,3 +148,39 @@ h6 {
     box-shadow: none;
   }
 }
+
+/* Solar testimonial spotlight: one story at a time, progress to the next. */
+@keyframes testimonial-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.testimonial-in {
+  animation: testimonial-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes testimonial-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+.testimonial-progress {
+  transform-origin: left;
+  animation: testimonial-progress 5.5s linear forwards;
+}
+.testimonial-progress-paused {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .testimonial-in,
+  .testimonial-progress {
+    animation: none;
+  }
+}

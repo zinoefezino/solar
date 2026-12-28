@@ -1,4 +1,7 @@
 // components/Testimonial.tsx
+"use client";
+
+import { useEffect, useState } from "react";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { QuoteUpIcon, StarIcon } from "@hugeicons/core-free-icons";
 import Reveal from "@/components/Reveal";
@@ -10,7 +13,6 @@ const testimonials = [
     location: "Lekki, Lagos",
     quote:
       "Fuel runs used to eat into our week. Since the install, the generator barely comes on, and our NEPA bill dropped enough that we noticed the first month.",
-    featured: true,
   },
   {
     name: "Emeka Tobi",
@@ -28,9 +30,11 @@ const testimonials = [
   },
 ];
 
+const ROTATE_MS = 5500;
+
 function Avatar({ name }: { name: string }) {
   return (
-    <div className="h-11 w-11 rounded-full bg-green text-amber flex items-center justify-center text-sm font-semibold shrink-0">
+    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-amber text-sm font-semibold text-green">
       {name
         .split(" ")
         .map((n) => n[0])
@@ -40,86 +44,106 @@ function Avatar({ name }: { name: string }) {
   );
 }
 
-function Stars() {
-  return (
-    <div className="flex gap-1">
-      {Array.from({ length: 5 }).map((_, i) => (
-        <HugeiconsIcon
-          key={i}
-          icon={StarIcon}
-          size={14}
-          className="text-amber"
-        />
-      ))}
-    </div>
-  );
-}
-
 export default function Testimonials() {
-  const [featured, ...rest] = testimonials;
+  const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [cycle, setCycle] = useState(0);
+
+  useEffect(() => {
+    if (paused) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const id = window.setTimeout(() => {
+      setActive((i) => (i + 1) % testimonials.length);
+      setCycle((c) => c + 1);
+    }, ROTATE_MS);
+    return () => window.clearTimeout(id);
+  }, [active, paused, cycle]);
+
+  const current = testimonials[active];
+
+  const select = (i: number) => {
+    setActive(i);
+    setCycle((c) => c + 1);
+  };
 
   return (
     <section className="bg-cream">
-      <div className="mx-auto max-w-7xl px-6 lg:px-10 py-20 lg:py-28">
+      <div className="mx-auto max-w-7xl px-6 py-20 lg:px-10 lg:py-28">
         <div className="max-w-2xl">
-          <h2 className="text-3xl sm:text-4xl font-semibold text-green tracking-tight">
+          <h2 className="text-3xl font-semibold tracking-tight text-green sm:text-4xl">
             What customers say after switching from generator.
           </h2>
         </div>
 
-        <div className="mt-14 grid lg:grid-cols-5 gap-6">
-          {/* Featured large card */}
-          <Reveal className="lg:col-span-3 h-full">
-          <div className="card-hover h-full rounded-3xl bg-green p-8 sm:p-10 flex flex-col justify-between">
-            <div>
-              <HugeiconsIcon
-                icon={QuoteUpIcon}
-                size={36}
-                className="text-amber"
-              />
-              <p className="mt-6 text-xl sm:text-2xl text-white leading-snug font-medium">
-                &ldquo;{featured.quote}&rdquo;
-              </p>
-            </div>
-            <div className="mt-10 flex items-center gap-4">
-              <Avatar name={featured.name} />
-              <div>
-                <div className="font-semibold text-white">{featured.name}</div>
-                <div className="text-sm text-white/60">
-                  {featured.role} · {featured.location}
-                </div>
-              </div>
-            </div>
-          </div>
-          </Reveal>
-
-          {/* Two stacked smaller cards */}
-          <div className="lg:col-span-2 flex flex-col gap-6">
-            {rest.map((t, i) => (
-              <Reveal key={t.name} delay={90 + i * 90} className="flex-1">
-              <div className="card-hover h-full rounded-3xl bg-white p-6 sm:p-7 ring-1 ring-green/10 flex flex-col justify-between">
-                <div>
-                  <Stars />
-                  <p className="mt-4 text-green/80 leading-relaxed">
-                    &ldquo;{t.quote}&rdquo;
-                  </p>
-                </div>
-                <div className="mt-6 flex items-center gap-3">
-                  <Avatar name={t.name} />
-                  <div>
-                    <div className="text-sm font-semibold text-green">
-                      {t.name}
+        <Reveal className="mt-14">
+          <div
+            className="overflow-hidden rounded-3xl bg-green"
+            onMouseEnter={() => setPaused(true)}
+            onMouseLeave={() => setPaused(false)}
+            onFocus={() => setPaused(true)}
+            onBlur={() => setPaused(false)}
+            onTouchStart={() => setPaused(true)}
+            onTouchEnd={() => setPaused(false)}
+          >
+            <div className="grid lg:grid-cols-[1fr_320px]">
+              <div className="flex min-h-[340px] flex-col justify-between p-8 sm:p-12">
+                <div key={`${active}-${cycle}`} className="testimonial-in">
+                  <div className="flex items-center justify-between">
+                    <HugeiconsIcon icon={QuoteUpIcon} size={36} className="text-amber" />
+                    <div className="flex gap-1">
+                      {Array.from({ length: 5 }).map((_, i) => (
+                        <HugeiconsIcon key={i} icon={StarIcon} size={15} className="text-amber" />
+                      ))}
                     </div>
-                    <div className="text-xs text-green/50">
-                      {t.role} · {t.location}
+                  </div>
+                  <p className="mt-8 max-w-2xl text-2xl font-medium leading-snug text-white sm:text-[28px]">
+                    &ldquo;{current.quote}&rdquo;
+                  </p>
+                  <div className="mt-10 flex items-center gap-4">
+                    <Avatar name={current.name} />
+                    <div>
+                      <div className="font-semibold text-white">{current.name}</div>
+                      <div className="text-sm text-white/60">
+                        {current.role} · {current.location}
+                      </div>
                     </div>
                   </div>
                 </div>
               </div>
-              </Reveal>
-            ))}
+
+              <div className="flex flex-row border-t border-white/10 lg:flex-col lg:border-l lg:border-t-0">
+                {testimonials.map((t, i) => {
+                  const isActive = i === active;
+                  return (
+                    <button
+                      key={t.name}
+                      type="button"
+                      onClick={() => select(i)}
+                      aria-pressed={isActive}
+                      className={`relative flex-1 px-4 py-5 text-left transition-colors sm:px-6 lg:flex lg:flex-1 lg:flex-col lg:justify-center lg:px-8 ${
+                        isActive ? "bg-white/10" : "hover:bg-white/5"
+                      }`}
+                    >
+                      <span className={`block truncate text-sm font-semibold lg:text-base ${isActive ? "text-white" : "text-white/55"}`}>
+                        <span className="sm:hidden">{t.name.split(" ")[0]}</span>
+                        <span className="hidden sm:inline">{t.name}</span>
+                      </span>
+                      <span className="mt-1 hidden text-sm text-white/50 sm:block">{t.location}</span>
+                      <span className="absolute inset-x-0 bottom-0 h-[3px] bg-white/10">
+                        {isActive && (
+                          <span
+                            key={`${active}-${cycle}`}
+                            className={`testimonial-progress block h-full bg-amber ${paused ? "testimonial-progress-paused" : ""}`}
+                          />
+                        )}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

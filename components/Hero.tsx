@@ -2,21 +2,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { HugeiconsIcon } from "@hugeicons/react";
-import {
-  ArrowRight02Icon,
-  CheckmarkCircle02Icon,
-} from "@hugeicons/core-free-icons";
+import { ArrowRight02Icon } from "@hugeicons/core-free-icons";
 import { STATS } from "@/lib/site";
-
-const marqueeItems = [
-  "Certified installers",
-  "Support within 24 hrs",
-  "Battery storage",
-  "Warri based team",
-  "Free site survey",
-  "Instalment plans",
-  "Zinc and tiled roofs",
-];
 
 export default function Hero() {
   return (
@@ -88,24 +75,6 @@ export default function Hero() {
               {STATS[0].label}
             </div>
           </div>
-        </div>
-      </div>
-
-      {/* Trust strip — static, text stays still */}
-      <div className="relative border-y border-green/10 bg-green/[0.03] py-4">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-8 gap-y-2.5 px-6 lg:px-10">
-          {marqueeItems.map((item, i) => (
-            <div key={i} className="flex max-w-full items-center gap-2">
-              <HugeiconsIcon
-                icon={CheckmarkCircle02Icon}
-                size={16}
-                className="text-amber"
-              />
-              <span className="text-sm font-medium text-green/70">
-                {item}
-              </span>
-            </div>
-          ))}
         </div>
       </div>
     </section>

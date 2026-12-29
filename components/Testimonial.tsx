@@ -4,11 +4,13 @@
 import { useEffect, useState } from "react";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { QuoteUpIcon, StarIcon } from "@hugeicons/core-free-icons";
+import Image from "next/image";
 import Reveal from "@/components/Reveal";
 
 const testimonials = [
   {
     name: "Adaeze Okonkwo",
+    image: "https://images.pexels.com/photos/19769604/pexels-photo-19769604.jpeg?auto=compress&cs=tinysrgb&w=200",
     role: "Homeowner",
     location: "Lekki, Lagos",
     quote:
@@ -16,6 +18,7 @@ const testimonials = [
   },
   {
     name: "Emeka Tobi",
+    image: "https://images.pexels.com/photos/30386124/pexels-photo-30386124.jpeg?auto=compress&cs=tinysrgb&w=200",
     role: "Shop owner",
     location: "Warri, Delta",
     quote:
@@ -23,6 +26,7 @@ const testimonials = [
   },
   {
     name: "Funmi Adeyemi",
+    image: "https://images.pexels.com/photos/37357477/pexels-photo-37357477.jpeg?auto=compress&cs=tinysrgb&w=200",
     role: "Clinic admin",
     location: "Port Harcourt, Rivers",
     quote:
@@ -32,14 +36,10 @@ const testimonials = [
 
 const ROTATE_MS = 5500;
 
-function Avatar({ name }: { name: string }) {
+function Avatar({ name, image }: { name: string; image: string }) {
   return (
-    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-amber text-sm font-semibold text-green">
-      {name
-        .split(" ")
-        .map((n) => n[0])
-        .slice(0, 2)
-        .join("")}
+    <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-full bg-amber">
+      <Image src={image} alt={name} fill sizes="48px" className="object-cover" />
     </div>
   );
 }
@@ -100,7 +100,7 @@ export default function Testimonials() {
                     &ldquo;{current.quote}&rdquo;
                   </p>
                   <div className="mt-10 flex items-center gap-4">
-                    <Avatar name={current.name} />
+                    <Avatar name={current.name} image={current.image} />
                     <div>
                       <div className="font-semibold text-white">{current.name}</div>
                       <div className="text-sm text-white/60">
@@ -144,6 +144,10 @@ export default function Testimonials() {
             </div>
           </div>
         </Reveal>
+        <p className="mt-6 text-sm leading-6 text-green/60">
+          Sample testimonials, replaced with your own when this website is
+          built for you.
+        </p>
       </div>
     </section>
   );

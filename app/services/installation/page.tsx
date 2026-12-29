@@ -56,7 +56,7 @@ export default function InstallationPage() {
       <PageBanner
         title="Solar installation in Warri, start to finish."
         description="From survey to commissioning, our team delivers systems that look tidy and work hard."
-        image="/hero2.jpg"
+        image="https://images.pexels.com/photos/8487795/pexels-photo-8487795.jpeg?auto=compress&cs=tinysrgb&w=1400"
         imageAlt="Solar installation team at work"
       />
       <DetailFeatures

@@ -17,7 +17,7 @@ const projects = [
     title: "Lekki Family Home",
     location: "Lagos, Nigeria",
     type: "Residential",
-    image: "/inverter.jpg",
+    image: "https://images.pexels.com/photos/34526423/pexels-photo-34526423.jpeg?auto=compress&cs=tinysrgb&w=1400",
   },
   {
     title: "Warri Retail Complex",
@@ -29,7 +29,7 @@ const projects = [
     title: "Port Harcourt Clinic",
     location: "Rivers, Nigeria",
     type: "Healthcare",
-    image: "/hero2.jpg",
+    image: "https://images.pexels.com/photos/8487795/pexels-photo-8487795.jpeg?auto=compress&cs=tinysrgb&w=1400",
   },
   {
     title: "Abuja Estate",
@@ -47,7 +47,7 @@ const projects = [
     title: "Ikeja Duplex",
     location: "Lagos, Nigeria",
     type: "Residential",
-    image: "/hero2.jpg",
+    image: "https://images.pexels.com/photos/8487795/pexels-photo-8487795.jpeg?auto=compress&cs=tinysrgb&w=1400",
   },
   {
     title: "Enugu Guest House",
@@ -71,7 +71,7 @@ const projects = [
     title: "Calabar School Block",
     location: "Cross River, Nigeria",
     type: "Education",
-    image: "/inverter.jpg",
+    image: "https://images.pexels.com/photos/34526423/pexels-photo-34526423.jpeg?auto=compress&cs=tinysrgb&w=1400",
   },
   {
     title: "Kaduna Workshop",
@@ -83,7 +83,7 @@ const projects = [
     title: "Victoria Island Suite",
     location: "Lagos, Nigeria",
     type: "Residential",
-    image: "/hero2.jpg",
+    image: "https://images.pexels.com/photos/8487795/pexels-photo-8487795.jpeg?auto=compress&cs=tinysrgb&w=1400",
   },
 ];
 

@@ -84,10 +84,15 @@ export default function Footer() {
         </div>
 
         <div className="mt-14 pt-8 pb-10 border-t border-green/10 flex flex-col sm:flex-row justify-between gap-3">
-          <span className="text-sm text-green/50">
-            © {new Date().getFullYear()} SolsticePower. All rights
-            reserved.
-          </span>
+          <div>
+            <span className="text-sm text-green/50">
+              © {new Date().getFullYear()} SolsticePower. All rights
+              reserved.
+            </span>
+            <p className="mt-2 text-sm text-green/50">
+              Sample website by Zee Web Studio. Details shown are examples.
+            </p>
+          </div>
           <a
             href="https://www.zeewebstudio.com/"
             className="text-sm text-green/50 hover:text-green transition-colors"

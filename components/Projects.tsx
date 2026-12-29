@@ -11,7 +11,7 @@ const projects = [
   {
     title: "Lekki Family Home",
     location: "Lagos, Nigeria",
-    image: "/inverter.jpg",
+    image: "https://images.pexels.com/photos/34526423/pexels-photo-34526423.jpeg?auto=compress&cs=tinysrgb&w=1400",
     size: "large",
   },
   {
@@ -23,7 +23,7 @@ const projects = [
   {
     title: "Port Harcourt Clinic",
     location: "Rivers, Nigeria",
-    image: "/hero2.jpg",
+    image: "https://images.pexels.com/photos/8487795/pexels-photo-8487795.jpeg?auto=compress&cs=tinysrgb&w=1400",
     size: "small",
   },
   {

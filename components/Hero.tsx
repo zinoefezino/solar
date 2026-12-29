@@ -72,8 +72,8 @@ export default function Hero() {
 
           <div className="relative h-[340px] sm:h-[440px] lg:h-[560px] rounded-3xl overflow-hidden shadow-xl shadow-green/15 ring-1 ring-black/5">
             <Image
-              src="/hero2.jpg"
-              alt="Solar panels installed on a residential rooftop"
+              src="https://images.pexels.com/photos/8487795/pexels-photo-8487795.jpeg?auto=compress&cs=tinysrgb&w=1400"
+              alt="Solar installer in a hard hat and safety vest"
               fill
               priority
               className="object-cover image-settle"

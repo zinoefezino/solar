@@ -24,7 +24,7 @@ const items = [
     title: "Inverters",
     description:
       "Smart hybrid inverters that move smoothly between solar, battery, and grid power.",
-    image: "/inverter.jpg",
+    image: "https://images.pexels.com/photos/34526423/pexels-photo-34526423.jpeg?auto=compress&cs=tinysrgb&w=1400",
     href: "/products/inverters",
   },
   {
@@ -38,7 +38,7 @@ const items = [
     title: "Installation",
     description:
       "Certified crews handle design, mounting, wiring, and handover from start to finish.",
-    image: "/hero2.jpg",
+    image: "https://images.pexels.com/photos/8487795/pexels-photo-8487795.jpeg?auto=compress&cs=tinysrgb&w=1400",
     href: "/services/installation",
   },
 ];

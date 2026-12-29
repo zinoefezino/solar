@@ -56,7 +56,7 @@ export default function InvertersPage() {
       <PageBanner
         title="The brain of your power system."
         description="Smart hybrid inverters that keep solar, storage, and the grid working together."
-        image="/inverter.jpg"
+        image="https://images.pexels.com/photos/34526423/pexels-photo-34526423.jpeg?auto=compress&cs=tinysrgb&w=1400"
         imageAlt="Hybrid solar inverter"
       />
       <DetailFeatures

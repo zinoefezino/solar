@@ -19,7 +19,7 @@ const products = [
     title: "Inverters",
     description:
       "Smart hybrid inverters that switch seamlessly between grid, battery, and solar.",
-    image: "/inverter.jpg",
+    image: "https://images.pexels.com/photos/34526423/pexels-photo-34526423.jpeg?auto=compress&cs=tinysrgb&w=1400",
     href: "/products/inverters",
   },
   {
@@ -33,7 +33,7 @@ const products = [
     title: "Installation",
     description:
       "Our Warri team handles load survey, mounting, wiring and handover.",
-    image: "/hero2.jpg",
+    image: "https://images.pexels.com/photos/8487795/pexels-photo-8487795.jpeg?auto=compress&cs=tinysrgb&w=1400",
     href: "/services/installation",
   },
 ];

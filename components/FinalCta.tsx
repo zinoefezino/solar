@@ -20,8 +20,8 @@ export default function FinalCta() {
   return (
     <section className="relative isolate overflow-hidden bg-green">
       <Image
-        src="/install.jpg"
-        alt="Installer fitting solar panels on a house roof"
+        src="https://images.pexels.com/photos/8486908/pexels-photo-8486908.jpeg?auto=compress&cs=tinysrgb&w=1920"
+        alt="Solar installer in a hard hat and safety vest"
         fill
         sizes="100vw"
         className="object-cover object-[68%_center] image-settle"

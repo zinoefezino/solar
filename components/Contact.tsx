@@ -6,7 +6,6 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import {
   Call02Icon,
   Location01Icon,
-  WhatsappIcon,
 } from "@hugeicons/core-free-icons";
 import { PHONE_DISPLAY, PHONE_HREF, whatsappUrl } from "@/lib/site";
 import Reveal from "@/components/Reveal";
@@ -157,12 +156,7 @@ export default function Contact({ hideIntro = false }: ContactProps) {
                   type="submit"
                   className="inline-flex w-full items-center justify-center gap-2 border border-green bg-green text-white font-medium py-3.5 rounded-full hover:border-green-light hover:bg-green-light transition-colors"
                 >
-                  <HugeiconsIcon
-                    icon={WhatsappIcon}
-                    size={19}
-                    className="text-amber"
-                  />
-                  Send quote request on WhatsApp
+                  Send quote
                 </button>
               </form>
             )}

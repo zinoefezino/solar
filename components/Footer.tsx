@@ -4,6 +4,7 @@ import Link from "next/link";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Call02Icon, Location01Icon } from "@hugeicons/core-free-icons";
 import { PHONE_DISPLAY, PHONE_HREF } from "@/lib/site";
+import CurrentYear from "./CurrentYear";
 
 const footerLinks = {
   Company: [
@@ -86,7 +87,7 @@ export default function Footer() {
         <div className="mt-14 pt-8 pb-10 border-t border-green/10 flex flex-col sm:flex-row justify-between gap-3">
           <div>
             <span className="text-sm text-green/50">
-              © {new Date().getFullYear()} SolsticePower. All rights
+              © <CurrentYear /> SolsticePower. All rights
               reserved.
             </span>
             <p className="mt-2 text-sm text-green/50">
